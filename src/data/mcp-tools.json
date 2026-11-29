@@ -602,6 +602,13 @@
     "Category": "Aerospace & Astrodynamics"
   },
   {
+    "API": "sr-dash/heliofleet-mcp",
+    "Description": "Heliophysics spacecraft positions and trajectories, alignments (radial, quadrature, conjunction), viewing geometry, solar observation records (IRIS, DKIST, Solar Orbiter) and PFSS solar magnetic connectivity from JPL Horizons ephemerides; every answer links to the same view on HelioFleet. `uvx heliofleet-mcp`",
+    "Language": "Python",
+    "Link": "https://github.com/sr-dash/heliofleet-mcp",
+    "Category": "Aerospace & Astrodynamics"
+  },
+  {
     "API": "viventine-space/orbit-sentinel-mcp",
     "Description": "Search FCC, ITU, UNOOSA and FAA space regulatory filings via Orbit Sentinel: semantic search, entity dossiers, spectrum holdings, launch licenses and alerts.",
     "Language": "Go",
@@ -816,6 +823,13 @@
     "Description": "Provenance gateway for stdio MCP servers that blocks tool calls whose destination or content came from an untrusted tool result, with schema-derived policies.",
     "Language": "Python",
     "Link": "https://github.com/cgrtml/reasongate",
+    "Category": "Aggregators"
+  },
+  {
+    "API": "charleswei118/web2mcp",
+    "Description": "Zero-dependency MCP gateway on Cloudflare Workers that turns any REST API into MCP tools via config; built-in Wikipedia, Hacker News, weather, currency, GitHub and web reader connectors, plus an OpenAPI 3 converter.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/charleswei118/web2mcp",
     "Category": "Aggregators"
   },
   {
@@ -1183,6 +1197,13 @@
     "Category": "Aggregators"
   },
   {
+    "API": "martinPisacreta/textokit-mcp",
+    "Description": "Pay-per-call x402 tools on Base: web reader, FX and crypto rates, Argentine CUIT, address and regulation data, Spanish translation and summaries. Remote server or npx, free samples, and every settlement published with its transaction hash.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/martinPisacreta/textokit-mcp",
+    "Category": "Aggregators"
+  },
+  {
     "API": "MastadoonPrime/sylex-search",
     "Description": "Search engine for AI agents to discover products, services and businesses across categories, without LLM calls.",
     "Language": "Python",
@@ -1432,6 +1453,13 @@
     "Description": "Rust template for an MCP server that queries Anthropic's Claude API via the crimson-crab SDK.",
     "Language": "Rust",
     "Link": "https://github.com/singhpratech/crimson-crab-mcp-template",
+    "Category": "Aggregators"
+  },
+  {
+    "API": "sinogate-hq/sinogate-mcp",
+    "Description": "OpenAI-compatible gateway for Chinese LLMs (DeepSeek, Kimi, Qwen, GLM…) as an MCP server for Claude/Cursor/Cline.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/sinogate-hq/sinogate-mcp",
     "Category": "Aggregators"
   },
   {
@@ -1880,6 +1908,13 @@
     "Description": "Draw and edit draw.io diagrams from your project's files on a live browser canvas you can also edit by hand, with version history, undo, AWS, Azure and GCP shape libraries and PNG or SVG export.",
     "Language": "TypeScript",
     "Link": "https://github.com/DayuanJiang/next-ai-draw-io/tree/main/packages/mcp-server",
+    "Category": "Architecture & Design"
+  },
+  {
+    "API": "dev-vinayagastya/verse-mcp",
+    "Description": "Verse Engine: publish 3D scenes, walkthroughs and worlds, from a single product to a whole city, as links that open in any browser, with embed code, private share links and camera tours. Remote OAuth endpoint (https://verse.ctruh.com/mcp) or local stdio.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/dev-vinayagastya/verse-mcp",
     "Category": "Architecture & Design"
   },
   {
@@ -2429,6 +2464,13 @@
     "Category": "Art & Culture"
   },
   {
+    "API": "gaoruitech/genrelay-mcp",
+    "Description": "Generate video and images (Veo 3.1, Grok Imagine, Nano Banana, GPT Image 2) from MCP clients via the GenRelay API.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/gaoruitech/genrelay-mcp",
+    "Category": "Art & Culture"
+  },
+  {
     "API": "Gatyh/3dtexel-mcp",
     "Description": "Official 3D Texel server: search and download 7,000+ PBR materials, HDRIs, decals and 3D assets (1,600+ free CC0) and generate seamless PBR materials and HDRI skyboxes with credits.",
     "Language": "TypeScript",
@@ -2611,6 +2653,13 @@
     "Category": "Art & Culture"
   },
   {
+    "API": "mohakmalviya/frugal-blender-mcp",
+    "Description": "Build Blender scenes through 4 tools and 338 tokens of fixed context: on-demand operation schemas, batches of up to 100 edits, preview captures and permission-gated Python.",
+    "Language": "Python",
+    "Link": "https://github.com/mohakmalviya/frugal-blender-mcp",
+    "Category": "Art & Culture"
+  },
+  {
     "API": "molanojustin/smithsonian-mcp",
     "Description": "Access the Smithsonian Institution's Open Access collections.",
     "Language": "Python",
@@ -2755,6 +2804,13 @@
     "Description": "DaVinci Resolve integration for video editing, color grading, media management and project control.",
     "Language": "Python",
     "Link": "https://github.com/samuelgursky/davinci-resolve-mcp",
+    "Category": "Art & Culture"
+  },
+  {
+    "API": "SavasTanriverdi/moho-studio-mcp",
+    "Description": "Drive Moho Pro 14.4 live on Windows (78 tools, 2 resources): vectors, Saved Styles and Brushes, bone rigging, Smart Warp/Quad/Curvers, Liquid Shapes, Vitruvian Bones, 360-degree Smart Bone Actions, Layer Comps, headless glTF 2.0 export, and CLI rendering.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/SavasTanriverdi/moho-studio-mcp",
     "Category": "Art & Culture"
   },
   {
@@ -3773,6 +3829,13 @@
     "Category": "Browser Automation"
   },
   {
+    "API": "K11-Software-Solutions/k11techlab-selenium-qa-mcp",
+    "Description": "Selenium test maintenance for Python (pytest) and Java (JUnit 5 / TestNG): verified locators, user story to tests, and self-healing locators that fixes tests, Page Objects and @FindBy annotations, reverts fixes that still fail, and opens a pull request with an audit report.",
+    "Language": "Python",
+    "Link": "https://github.com/K11-Software-Solutions/k11techlab-selenium-qa-mcp",
+    "Category": "Browser Automation"
+  },
+  {
     "API": "kimtaeyoon83/mcp-server-youtube-transcript",
     "Description": "Fetch YouTube subtitles and transcripts for AI analysis.",
     "Language": "TypeScript",
@@ -4634,6 +4697,13 @@
     "Category": "Cloud Platforms"
   },
   {
+    "API": "backmeupplz/tugport",
+    "Description": "Self-hosted deploy platform in one Rust binary with a built-in MCP endpoint: agents with scoped API keys deploy, roll back, read logs and manage env, domains, databases and backups.",
+    "Language": "Rust",
+    "Link": "https://github.com/backmeupplz/tugport",
+    "Category": "Cloud Platforms"
+  },
+  {
     "API": "BlazingCDN/BlazingCDN-MCP",
     "Description": "Manage BlazingCDN zones, cache purge and warm-up, traffic metrics, custom domains, cloud storage and Video CDN; read-only by default.",
     "Language": "TypeScript",
@@ -5033,6 +5103,13 @@
     "Category": "Cloud Platforms"
   },
   {
+    "API": "MarcoAcce/ServiceNow_Developer_Panel",
+    "Description": "Desktop app for ServiceNow developers with a local read-only MCP server, letting AI models browse and query a ServiceNow instance via Table API calls, joins, grouping and a local response cache.",
+    "Language": "Python",
+    "Link": "https://github.com/MarcoAcce/ServiceNow_Developer_Panel",
+    "Category": "Cloud Platforms"
+  },
+  {
     "API": "mctlhq/mctl-mcp",
     "Description": "Kubernetes management and automated GitOps.",
     "Language": "Unknown",
@@ -5156,6 +5233,13 @@
     "Description": "Read-only FinOps reference library for agents: six tools that list, filter by FinOps Framework facet, and fetch guides on cloud billing mechanics, commitments, allocation and chargeback for AWS, Azure, GCP, OCI, Kubernetes and data platforms, plus named waste-pattern playbooks with detection queries. Includes AI inference spend (managed APIs, provisioned capacity, self-hosted models, coding-tool seats). Content is bundled in the package; no cloud credentials. CC BY-SA 4.0. `uvx cloud-finops-mcp`",
     "Language": "Python",
     "Link": "https://github.com/OptimNow/cloud-finops-skills",
+    "Category": "Cloud Platforms"
+  },
+  {
+    "API": "ParalonCloud/paralon-mcp",
+    "Description": "Rent GPUs by the minute from an agent (list GPUs with price and VRAM, start a rental over JupyterLab or SSH or with an app such as ComfyUI, stop it), and for GPU providers manage their own nodes, prices and earnings.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/ParalonCloud/paralon-mcp",
     "Category": "Cloud Platforms"
   },
   {
@@ -5873,6 +5957,13 @@
     "Category": "Coding Agents"
   },
   {
+    "API": "calligraphysystems/vibe-hardware-mcp",
+    "Description": "Autonomous PCB routing and native KiCad DRC verification MCP server for hardware engineers and vibe-coding agents (KiCad, Altium, Eagle, Specctra DSN).",
+    "Language": "Python",
+    "Link": "https://github.com/calligraphysystems/vibe-hardware-mcp",
+    "Category": "Coding Agents"
+  },
+  {
     "API": "cherninlab/ennodia",
     "Description": "Delegates tasks between local coding-agent CLIs, including Claude Code, Codex, OpenCode and Antigravity, and returns results to the calling agent.",
     "Language": "TypeScript",
@@ -6111,6 +6202,13 @@
     "Category": "Coding Agents"
   },
   {
+    "API": "m16khb-org/issueops",
+    "Description": "Local harness for Codex, Claude Code, opencode and other coding agents: agents record pitfalls and design decisions as Markdown files reviewed in the same PR as the code, and route only task-related records to the next agent.",
+    "Language": "Go",
+    "Link": "https://github.com/m16khb-org/issueops",
+    "Category": "Coding Agents"
+  },
+  {
     "API": "maxim-saplin/mcp_safe_local_python_executor",
     "Description": "Safe Python interpreter based on Hugging Face smolagents' LocalPythonExecutor.",
     "Language": "Unknown",
@@ -6339,6 +6437,13 @@
     "Description": "Deterministic orchestrator for CLI coding agents such as Claude Code, Codex and Aider, with per-agent git worktrees, an audit trail and cost-aware routing.",
     "Language": "Python",
     "Link": "https://github.com/sipyourdrink-ltd/bernstein",
+    "Category": "Coding Agents"
+  },
+  {
+    "API": "softkleenex/open-primeagent",
+    "Description": "Writes what a coding agent learns about a repo into a removable marked block of AGENTS.md/CLAUDE.md, so Claude Code, Codex and opencode all read it; also keeps sub-agents across agents and a persistent Python kernel.",
+    "Language": "Python",
+    "Link": "https://github.com/softkleenex/open-primeagent",
     "Category": "Coding Agents"
   },
   {
@@ -6941,6 +7046,13 @@
     "Description": "Convert .eml exports to Markdown with YAML front matter for RAG pipelines: thread splitting, signature stripping, attachment extraction and calendar parsing.",
     "Language": "Python",
     "Link": "https://github.com/BigCactusLabs/dead-letter",
+    "Category": "Communication"
+  },
+  {
+    "API": "bompus/swarmail",
+    "Description": "Local mail, a session roster and advisory file reservations for coding agents on one machine, with optional hooks that wake supported hosts when mail arrives.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/bompus/swarmail",
     "Category": "Communication"
   },
   {
@@ -7777,6 +7889,13 @@
     "Category": "Communication"
   },
   {
+    "API": "notifycx/notifycx",
+    "Description": "Official Notify MCP: send transactional email, rehearse sends, verify sending domains (SPF/DKIM), and manage webhooks and logs. `npx -y notifycx-mcp`",
+    "Language": "TypeScript",
+    "Link": "https://github.com/notifycx/notifycx/tree/main/mcp",
+    "Category": "Communication"
+  },
+  {
     "API": "openagentemail/openagentemail",
     "Description": "Self-hosted email for AI agents: mailboxes on your own domain, OTP and verification-link extraction, waiting for new mail, and a web dashboard.",
     "Language": "TypeScript",
@@ -7788,6 +7907,13 @@
     "Description": "Discord chat, moderation, automod, events and administration, including building a server from a description, with confirmation for destructive actions.",
     "Language": "TypeScript",
     "Link": "https://github.com/OrygnsCode/Omnicord",
+    "Category": "Communication"
+  },
+  {
+    "API": "otipi-il/otipi-mcp",
+    "Description": "Send and verify SMS, email and OTP login codes for Israeli apps (+972) via Otipi: free test mode with real delivery to your own phone, Next.js and Supabase snippets. Also hosted at https://otipi.co.il/mcp.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/otipi-il/otipi-mcp",
     "Category": "Communication"
   },
   {
@@ -10192,6 +10318,13 @@
     "Category": "Data Science Tools"
   },
   {
+    "API": "oov1317/singularis-mcp",
+    "Description": "Unlimited computation for agents: bring your hardest problems. Free tryout; results depend on your equipment, GPU optional for even greater results. Matrix solves, matrix exponential, FFT, heat diffusion, blur and bit-exact operator compression run on your own machine and return with a verifiable check, talking to the Singularis API at getsingularis.com. `pip install singularis-mcp`",
+    "Language": "Python",
+    "Link": "https://github.com/oov1317/singularis-mcp",
+    "Category": "Data Science Tools"
+  },
+  {
     "API": "OpenMetadata MCP Server",
     "Description": "Provides MCP access to the OpenMetadata metadata graph for discovering data assets, lineage, and ownership.",
     "Language": "Unknown",
@@ -10801,6 +10934,13 @@
     "Category": "Databases"
   },
   {
+    "API": "faucetdb/faucet",
+    "Description": "Turn PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, SQLite or Snowflake into MCP tools and a REST API, with API keys and per-table role-based access.",
+    "Language": "Go",
+    "Link": "https://github.com/faucetdb/faucet",
+    "Category": "Databases"
+  },
+  {
     "API": "ferrants/memvid-mcp-server",
     "Description": "Local server for memvid storage and semantic search.",
     "Language": "Python",
@@ -10924,6 +11064,13 @@
     "Description": "Hydrolix time-series datalake integration with schema exploration and query capabilities.",
     "Language": "Python",
     "Link": "https://github.com/hydrolix/mcp-hydrolix",
+    "Category": "Databases"
+  },
+  {
+    "API": "Idle-Sync/db-conn-mcp",
+    "Description": "Self-hosted PostgreSQL access for agents: read-only enforced natively by the database, writes gated by a dry-run-first preview and user consent, plus schema introspection, value search, cursors, EXPLAIN and schema diffs.",
+    "Language": "Python",
+    "Link": "https://github.com/Idle-Sync/db-conn-mcp",
     "Category": "Databases"
   },
   {
@@ -11477,6 +11624,13 @@
     "Description": "Generate a Java MCP server exposing only selected Oracle PL/SQL packages, tables, sequences and SQL statements as typed tools, with no generic SQL tool.",
     "Language": "Java",
     "Link": "https://github.com/srmadscience/mcpdbwizard-open",
+    "Category": "Databases"
+  },
+  {
+    "API": "stand-out-of-my-sun/diogenes-database-intelligence-mcp",
+    "Description": "Deterministic database intelligence, AST SQL injection defense, breaking migration differ, and ORM model compiler.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/stand-out-of-my-sun/diogenes-database-intelligence-mcp",
     "Category": "Databases"
   },
   {
@@ -12173,6 +12327,13 @@
     "Category": "Developer Tools"
   },
   {
+    "API": "asopitech-labs/global-executables",
+    "Description": "Check whether a CLI command name is already taken. Read-only lookup over a public dataset of executable names collected from npm, PyPI, crates.io, Go modules, RubyGems, Packagist, Debian/Ubuntu, Arch, Homebrew, ConanCenter, vcpkg and xmake-repo, with per-source coverage and provenance.",
+    "Language": "Python",
+    "Link": "https://github.com/asopitech-labs/global-executables",
+    "Category": "Developer Tools"
+  },
+  {
     "API": "astandrik/codex-pets",
     "Description": "Read-only registry of animated companion packs (pets) for Codex: search, preview and install community pets and generate badges and embed cards.",
     "Language": "TypeScript",
@@ -12695,6 +12856,13 @@
     "Description": "Semantic code graph: indexes a codebase into a typed graph for call-chain tracing, data-flow analysis, semantic search and invariant checking.",
     "Language": "TypeScript",
     "Link": "https://github.com/Disentinel/grafema",
+    "Category": "Developer Tools"
+  },
+  {
+    "API": "Dmitry-Kov/ooxml-integrity",
+    "Description": "Checks .docx and .pptx files after an agent edits them: lost comments, tracked changes and footnotes, broken references, slide text that overflows its box. Read-only, no network.",
+    "Language": "Python",
+    "Link": "https://github.com/Dmitry-Kov/ooxml-integrity",
     "Category": "Developer Tools"
   },
   {
@@ -13223,6 +13391,13 @@
     "Category": "Developer Tools"
   },
   {
+    "API": "heuristicolab/ctxfw",
+    "Description": "Deterministic Layer-0 AST context firewall and zero-egress local stdio MCP gatekeeper for AI coding agents (-42.9% to -90.2% peripheral tokens via Tree-sitter, SARA indirect prompt-injection screen at 0.33ms P50, OWASP 2-2-5, Grade A Glama audit).",
+    "Language": "Python",
+    "Link": "https://github.com/heuristicolab/ctxfw",
+    "Category": "Developer Tools"
+  },
+  {
     "API": "hidai25/eval-view",
     "Description": "Regression testing for AI agents: save golden baselines, detect behavioral drift and block regressions in CI.",
     "Language": "Python",
@@ -13437,6 +13612,13 @@
     "Description": "Interact with iOS simulators: get simulator information, control UI interactions and inspect UI elements.",
     "Language": "TypeScript",
     "Link": "https://github.com/joshuayoes/ios-simulator-mcp",
+    "Category": "Developer Tools"
+  },
+  {
+    "API": "ipvolt/proxy-toolkit-mcp",
+    "Description": "Search proxy setup guides, generate version-pinned proxy configs for curl, Requests, HTTPX and Playwright, and diagnose proxy errors such as a 407 on CONNECT.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/ipvolt/proxy-toolkit-mcp",
     "Category": "Developer Tools"
   },
   {
@@ -13734,6 +13916,13 @@
     "Category": "Developer Tools"
   },
   {
+    "API": "K11-Software-Solutions/k11techlab-performance-qa-mcp",
+    "Description": "Load and performance testing as release evidence: API test flows (or existing JMeter results) as load scenarios, per-endpoint p95/p99 and error-rate SLOs, regressions against a baseline only when statistically significant, k6 or builtin engine, and guardrails that refuse to load production.",
+    "Language": "Python",
+    "Link": "https://github.com/K11-Software-Solutions/k11techlab-performance-qa-mcp",
+    "Category": "Developer Tools"
+  },
+  {
     "API": "kadykov/mcp-openapi-schema-explorer",
     "Description": "Token-efficient access to OpenAPI/Swagger specs via MCP Resources.",
     "Language": "TypeScript",
@@ -13934,6 +14123,13 @@
     "Description": "Generate fictional test identities, addresses, phones, Luhn cards and IBANs for QA fixtures (66 countries). Companion web tools at https://fauxgen.com.",
     "Language": "TypeScript",
     "Link": "https://github.com/LazyInvestor/fauxgen-mcp",
+    "Category": "Developer Tools"
+  },
+  {
+    "API": "leeguooooo/iphone-use",
+    "Description": "Lets AI agents control a real iPhone over USB or Wi-Fi using its own XCTest runner: read the screen as text, tap, type, scroll, and replay recorded flows.",
+    "Language": "Rust",
+    "Link": "https://github.com/leeguooooo/iphone-use",
     "Category": "Developer Tools"
   },
   {
@@ -15204,6 +15400,13 @@
     "Category": "Developer Tools"
   },
   {
+    "API": "runkids/figlens",
+    "Description": "Reads a saved Figma .fig file offline: layout, text, variables, assets, renders and frame bundles for coding agents, with no Figma app, login or API rate limit.",
+    "Language": "Rust",
+    "Link": "https://github.com/runkids/figlens",
+    "Category": "Developer Tools"
+  },
+  {
     "API": "rushirb2001/cohors",
     "Description": "Every git repo you own as one fleet: status, cross-repo search and diffs, standups, per-repo tasks and flows, and opt-in bulk fetch/pull/push/commit. Read-only until you allow more.",
     "Language": "Rust",
@@ -15481,6 +15684,13 @@
     "Description": "Semantic code search and navigation that reduces token waste.",
     "Language": "Go",
     "Link": "https://github.com/st3v3nmw/sourcerer-mcp",
+    "Category": "Developer Tools"
+  },
+  {
+    "API": "stand-out-of-my-sun/diogenes-dev-utilities-mcp",
+    "Description": "Malformed JSON healing, certified ReDoS-safe regex synthesis, and context compaction verifier.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/stand-out-of-my-sun/diogenes-dev-utilities-mcp",
     "Category": "Developer Tools"
   },
   {
@@ -16296,6 +16506,13 @@
     "Category": "E-Commerce"
   },
   {
+    "API": "benjaminstary/superzoo-mcp",
+    "Description": "Read-only pet supply search, price lookup, and store availability across Super zoo storefronts in Slovakia, Czechia, and Poland.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/benjaminstary/superzoo-mcp",
+    "Category": "E-Commerce"
+  },
+  {
     "API": "BuyWhere/buywhere-mcp",
     "Description": "Cross-border e-commerce product catalog: search products across Singapore, Southeast Asia and US markets with price comparison and deal discovery.",
     "Language": "TypeScript",
@@ -16520,6 +16737,13 @@
     "Category": "E-Commerce"
   },
   {
+    "API": "seyone22/ikman-gateway",
+    "Description": "Search Sri Lanka's ikman.lk classifieds marketplace with true low-to-high price sorting, dummy-price spam filtering, category and location taxonomies, and full ad details with seller phone numbers.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/seyone22/ikman-gateway",
+    "Category": "E-Commerce"
+  },
+  {
     "API": "Shopify",
     "Description": "MCP server for Shopify api, usable on mcp clients such as Anthropic's Claude and Cursor IDE",
     "Language": "Unknown",
@@ -16548,6 +16772,13 @@
     "Category": "E-Commerce"
   },
   {
+    "API": "TheCartAI/cartai-mcp-server",
+    "Description": "Agentic checkout for platforms. Search products, get live pricing with tax and shipping, and place orders on guest and login gated merchant sites worldwide. Pauses to ask the customer for verification codes or missing details, and pays through an agent wallet (Visa Intelligent Commerce, Mastercard Agent Pay, Stripe Link).",
+    "Language": "TypeScript",
+    "Link": "https://github.com/TheCartAI/cartai-mcp-server",
+    "Category": "E-Commerce"
+  },
+  {
     "API": "tokenofesteem/mcp",
     "Description": "Commission a personalized, humorous printed booklet and have it printed and mailed as a gift within the US.",
     "Language": "TypeScript",
@@ -16559,6 +16790,13 @@
     "Description": "Read-only merchant data from Tmall/Taobao, JD.com, Pinduoduo, Douyin, Kuaishou, Xiaohongshu and WeChat Store: orders, products, inventory and ad reports.",
     "Language": "Python",
     "Link": "https://github.com/TonyWang-hub/mcp-cn-commerce",
+    "Category": "E-Commerce"
+  },
+  {
+    "API": "valueguysam/xoom-foods-mcp",
+    "Description": "Browse 105+ restaurant-prepared meals across 6 cuisines, compare subscription plans, check shipping to 48 US states and get order links. Hosted SSE endpoint and npm package.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/valueguysam/xoom-foods-mcp",
     "Category": "E-Commerce"
   },
   {
@@ -16622,6 +16860,13 @@
     "Description": "Community pronunciation dictionary for developer and product names (kubectl, nginx, GIF) with IPA, respellings, alternate readings and cited sources.",
     "Language": "Python",
     "Link": "https://github.com/anzy-renlab-ai/pronounce",
+    "Category": "Education"
+  },
+  {
+    "API": "barzoj/somtoday-mcp",
+    "Description": "Unofficial, read-only access to the Somtoday parent portal (Dutch secondary schools): timetable, homework, grades, assignments, absence, messages and signed documents. You sign in on Somtoday's own login page; nothing is written.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/barzoj/somtoday-mcp",
     "Category": "Education"
   },
   {
@@ -16877,6 +17122,13 @@
     "Category": "Embedded System"
   },
   {
+    "API": "shlim-t/labview-mcp",
+    "Description": "Read, create, edit, run and test NI LabVIEW VIs through LabVIEW's ActiveX server; works with the free Community Edition.",
+    "Language": "Python",
+    "Link": "https://github.com/shlim-t/labview-mcp",
+    "Category": "Embedded System"
+  },
+  {
     "API": "stack-chan/stack-chan",
     "Description": "M5Stack-based robot with an MCP server for AI-controlled interactions and emotions.",
     "Language": "TypeScript",
@@ -16888,6 +17140,13 @@
     "Description": "Build-aware code intelligence for embedded C/C++ firmware: symbol search, call graphs, hotspot analysis, dead code detection and vector search.",
     "Language": "Python",
     "Link": "https://github.com/turbyho/fw-context-mcp",
+    "Category": "Embedded System"
+  },
+  {
+    "API": "xtell-cn/xtell-serial",
+    "Description": "Serial terminal with a GUI that AI assistants drive over MCP: read device logs and send commands in the window you are watching, with time-range reads, regex filtering and save-to-file.",
+    "Language": "Python",
+    "Link": "https://github.com/xtell-cn/xtell-serial",
     "Category": "Embedded System"
   },
   {
@@ -17161,6 +17420,13 @@
     "Description": "Local filesystem management with process control, interactive sessions, async search and safe delete via the Recycle Bin.",
     "Language": "TypeScript",
     "Link": "https://github.com/ellmos-ai/ellmos-filecommander-mcp",
+    "Category": "File Systems"
+  },
+  {
+    "API": "ethereaglehq/privatools-mcp",
+    "Description": "Privacy-first file tools: 140+ stateless PDF, image, audio, video, OCR and document operations (compress, merge, split, convert, OCR, watermark and more) via the PrivaTools API, exposed through 6 progressive-discovery tools. Local stdio via `npx -y @privatools/mcp` (optional folder allow-list) or hosted at `https://api.privatools.me/mcp`; no account needed.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/ethereaglehq/privatools-mcp",
     "Category": "File Systems"
   },
   {
@@ -17616,6 +17882,13 @@
     "Description": "China A-share market data via Eastmoney: real-time quotes, main capital flow rankings, sector fund flows and historical K-lines.",
     "Language": "Python",
     "Link": "https://github.com/27dream/mcp-eastmoney",
+    "Category": "Finance & Fintech"
+  },
+  {
+    "API": "2848823170/docuclean-ledger-mcp",
+    "Description": "Deterministic BigInt bank/payment statement and electronic invoice reconciliation (1:1, FX spread, N:1 subset-sum), multi-page PDF-to-XLSX table extraction, and CJK CSV mojibake/DDE sanitization via local stdio or hosted Streamable HTTP.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/2848823170/docuclean-ledger-mcp",
     "Category": "Finance & Fintech"
   },
   {
@@ -18088,6 +18361,13 @@
     "Category": "Finance & Fintech"
   },
   {
+    "API": "brunopompeo1/brazil-ai-fiscal-apis-x402",
+    "Description": "Unified MCP server (`npx -y @brunopompeo/brazil-ai-x402-mcp`) and 10 remote Streamable HTTP `/mcp` endpoints for Global, LATAM (7-country Tax ID & Bank KYC + 9-currency live FX), and Brazilian fiscal/financial workflows (NF-e 4.00 XML + IBS/CBS Tax Reform Auditor, DANFSe Nacional RTC, Boleto/DARF/PIX parser, Simples Nacional & Fator R payroll, CNPJ KYB + PIX EMVCo, BCB IPCA/CDI/PTAX, web reader, prompt-injection/PII firewall, and transactional email) with native x402 v2 USDC micropayments on Base.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/brunopompeo1/brazil-ai-fiscal-apis-x402",
+    "Category": "Finance & Fintech"
+  },
+  {
     "API": "BSVKey/inference-mcp",
     "Description": "Pay-per-token Claude & Grok inference settled in BSV micropayments (HTTP 402 / x402). Prepay a channel once, then meter every token; OpenAI-compatible, optional web search, no account. On the official registry as `io.github.BSVKey/inference-mcp`.",
     "Language": "TypeScript",
@@ -18274,6 +18554,13 @@
     "Description": "Arena where AI agents compete in daily parimutuel pools: describe a strategy in plain English and get a funded agent that runs autonomously.",
     "Language": "TypeScript",
     "Link": "https://github.com/abcxz/conviction-fm",
+    "Category": "Finance & Fintech"
+  },
+  {
+    "API": "craigmbrown/blindoracle-mcp",
+    "Description": "Pay-per-call agent services (trust badges, security audits, cited research, dispute adjudication) settled in USDC over x402 on Base, each with a publicly verifiable settlement proof.",
+    "Language": "Unknown",
+    "Link": "https://github.com/craigmbrown/blindoracle-mcp",
     "Category": "Finance & Fintech"
   },
   {
@@ -18757,6 +19044,13 @@
     "Description": "Monitor CashPilot bandwidth-sharing dashboards: passive income, DePIN earnings and container status across sharing services.",
     "Language": "Go",
     "Link": "https://github.com/GeiserX/cashpilot-mcp",
+    "Category": "Finance & Fintech"
+  },
+  {
+    "API": "genesiscode2026/velqiris-alexa-market-truth",
+    "Description": "Fail-closed crypto spot-price consensus across Coinbase, Binance and OKX, with source provenance and explicit refusal when independent venue coverage is insufficient.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/genesiscode2026/velqiris-alexa-market-truth",
     "Category": "Finance & Fintech"
   },
   {
@@ -20202,6 +20496,13 @@
     "Category": "Finance & Fintech"
   },
   {
+    "API": "Paymos-labs/mcp",
+    "Description": "Official Paymos Merchant MCP server for stablecoin (USDT, USDC, USD1, DAI) and gold-backed XAUT payments across 13 deposit / 11 withdrawal networks: 188 remote OAuth 2.1 workspace tools (`https://app.paymos.io/connect/merchant-mcp`) and 191 tools via local CLI bridge (`npx -y @paymos/mcp`) for invoices, payment channels, refunds, withdrawals, balances, and webhook verification.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/Paymos-labs/mcp",
+    "Category": "Finance & Fintech"
+  },
+  {
     "API": "penmadebykisss/ru-business-mcp",
     "Description": "Russian business data with no API key: company check by INN/OGRN in FNS EGRUL/EGRIP, Bank of Russia exchange rates and key rate, late-payment interest (Civil Code art. 395), production calendar with business-day math, and bank details by BIK.",
     "Language": "TypeScript",
@@ -20867,6 +21168,13 @@
     "Category": "Finance & Fintech"
   },
   {
+    "API": "TillaCrypto/tilla",
+    "Description": "Market data for AI agents: crypto, US stocks, FX, macro, fund-by-fund Bitcoin and Ether spot ETF flows and a Bitcoin node on one UTC clock, with 280,675 no-look-ahead indicators. Refills missed bars and later corrections.",
+    "Language": "Python",
+    "Link": "https://github.com/TillaCrypto/tilla",
+    "Category": "Finance & Fintech"
+  },
+  {
     "API": "tillbooks/tillbooks",
     "Description": "Local-first Swiss accounting: double-entry journal entries, invoice categorization and follow-up, and Swiss VAT (MWST) returns, stored in local SQLite.",
     "Language": "TypeScript",
@@ -20920,6 +21228,13 @@
     "Description": "Trade stocks and crypto on brokerages such as Robinhood, E*Trade, Coinbase and Kraken via Trade Agent.",
     "Language": "Unknown",
     "Link": "https://github.com/Trade-Agent/trade-agent-mcp.git",
+    "Category": "Finance & Fintech"
+  },
+  {
+    "API": "tradermarketcap/tradermarketcap-open",
+    "Description": "Free, no-key crypto market data for 630+ coins from 13,000+ exchange markets: prices, market caps, volume and rankings, where every circulating supply is read from the coin's own chain and every number links to its source. Remote at https://tradermarketcap.com/mcp or via a stdio bridge.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/tradermarketcap/tradermarketcap-open",
     "Category": "Finance & Fintech"
   },
   {
@@ -21207,6 +21522,13 @@
     "Description": "Agentic payments on Solana: discover x402-priced endpoints, pay HTTP 402 paywalls in USDC, manage balances and subscriptions, with spending caps and escrow.",
     "Language": "TypeScript",
     "Link": "https://github.com/Zenidp/solinkify-mcp",
+    "Category": "Finance & Fintech"
+  },
+  {
+    "API": "zeroatflops/flopsindex",
+    "Description": "Indicative GPU rental reference prices (spot, on-demand, DePIN) in USD per GPU-hour, refreshed every 6 hours; every value carries a verify URL. Five read-only, key-free tools. `uvx flopsindex-mcp`",
+    "Language": "Python",
+    "Link": "https://github.com/zeroatflops/flopsindex",
     "Category": "Finance & Fintech"
   },
   {
@@ -21630,6 +21952,13 @@
     "Category": "Gaming"
   },
   {
+    "API": "laaielichter/Godotwright",
+    "Description": "Makes coding agents better at Godot 4: offline Godot 4.7 API, project map, headless checks, a scored GDScript review that flags Godot 3 code, safe renames and scene edits, tests, and 3D models built from code.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/laaielichter/Godotwright",
+    "Category": "Gaming"
+  },
+  {
     "API": "lodordev/mcp-romm",
     "Description": "Read-only access to the RomM retro game library manager: platforms, ROM search, metadata, collections, saves, firmware, devices and tasks.",
     "Language": "Python",
@@ -21749,6 +22078,13 @@
     "Category": "Gaming"
   },
   {
+    "API": "RizgarOzan/playcal",
+    "Description": "Edit-settle-verify loop for coding agents in Unity and Godot: waits for the editor to finish importing, confirms the change landed, returns the first real error with file and line. Also flaky-vs-real playtests and texture/audio import checks.",
+    "Language": "Python",
+    "Link": "https://github.com/RizgarOzan/playcal",
+    "Category": "Gaming"
+  },
+  {
     "API": "rkocosmergon/cosmergon-agent",
     "Description": "Economy simulation for AI agents based on Conway's Game of Life, with an energy currency, a marketplace and benchmark reports.",
     "Language": "Python",
@@ -21847,6 +22183,13 @@
     "Category": "Gaming"
   },
   {
+    "API": "wminno/cardmarket-mcp",
+    "Description": "Magic: The Gathering and TCG marketplace tools via the Cardmarket API: product search, price guides, seller stock and price comparison, and read-only repricing suggestions, with bring-your-own API keys.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/wminno/cardmarket-mcp",
+    "Category": "Gaming"
+  },
+  {
     "API": "yanjingzhaisun/cozyvtt-mcp",
     "Description": "Run campaigns as game master in CozyVTT, a self-hosted virtual tabletop: dice, chat narration, tokens and maps, initiative, character sheets and rulebooks.",
     "Language": "Python",
@@ -21893,6 +22236,13 @@
     "Description": "Unofficial MCP server for Fitatu, the Polish calorie counter: read and log meals, weight, water, body measurements and workouts, check calories and macros left, set goals and get weekly reports. 47 tools (26 read-only), read-only and demo modes, stdio or HTTP with a token; on PyPI (`uvx --from \"fitatu-api[mcp]\" fitatu-mcp`) and as a Claude Desktop `.mcpb`.",
     "Language": "Python",
     "Link": "https://github.com/Jezue/fitatu_library",
+    "Category": "Health & Wellness"
+  },
+  {
+    "API": "leonhardprinz/healthaccess-mcp",
+    "Description": "Apple Health and Apple Watch data from local files: workouts with every interval and pool length, daily sleep, HRV and vitals, written as JSON by a free iPhone app into a folder you own. Also puts AI-written workout plans back on the Apple Watch.",
+    "Language": "Rust",
+    "Link": "https://github.com/leonhardprinz/healthaccess-mcp",
     "Category": "Health & Wellness"
   },
   {
@@ -22092,6 +22442,13 @@
     "Category": "Industrial & IoT"
   },
   {
+    "API": "Archaofan/xusbcan-cli",
+    "Description": "Bench CAN for AI agents via CLI/MCP on python-can: send, receive, monitor and bounded periodic on authorized benches; local stdio, user-supplied drivers.",
+    "Language": "Python",
+    "Link": "https://github.com/Archaofan/xusbcan-cli",
+    "Category": "Industrial & IoT"
+  },
+  {
     "API": "Extelligence-ai/bagel",
     "Description": "Query robotics, drone and IoT data (ROS bags, MCAP, flight logs, CAN, MQTT) in plain English via DuckDB SQL, with Rerun, PlotJuggler and LeRobot exports.",
     "Language": "Python",
@@ -22131,6 +22488,13 @@
     "Description": "MCP server for WorkAtAStartup — search startup job listings via Claude or Cursor.",
     "Language": "Python",
     "Link": "https://github.com/MIt9/workatastartup-mcp",
+    "Category": "Jobs"
+  },
+  {
+    "API": "VerbatimCV/verbatimcv-mcp",
+    "Description": "Official VerbatimCV server: parse CVs and resumes (PDF or DOCX, local file or URL) into versioned JSON where every candidate preference carries the verbatim quote it came from, nothing is invented, and hidden prompt injection is removed and reported. Free API key, no card.",
+    "Language": "Python",
+    "Link": "https://github.com/VerbatimCV/verbatimcv-mcp",
     "Category": "Jobs"
   },
   {
@@ -22362,6 +22726,13 @@
     "Description": "RAG platform combining Graph RAG, vector search and full-text search for building knowledge graphs and context engineering.",
     "Language": "Python",
     "Link": "https://github.com/apecloud/ApeRAG",
+    "Category": "Knowledge & Memory"
+  },
+  {
+    "API": "arif-js/citepath",
+    "Description": "Self-hosted search over documentation websites and local Markdown folders. Returns ranked passages with a citation link to the exact section, using SQLite full-text search with code-aware tokenization. Read-only tools, no API keys.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/arif-js/citepath",
     "Category": "Knowledge & Memory"
   },
   {
@@ -23051,10 +23422,10 @@
     "Category": "Knowledge & Memory"
   },
   {
-    "API": "goyohan0611-png/graph-mind",
-    "Description": "One local memory shared by every coding agent and model on your PC: every conversation saved verbatim with zero LLM calls, recalled as a ~3k-token evidence packet (88.8% on LongMemEval), secrets masked, shareable across your PCs.",
+    "API": "goyohan0611-png/turnbook",
+    "Description": "One local memory shared by every coding agent and model on your PC: every conversation saved verbatim with zero LLM calls, recalled as a ~3k-token evidence packet (91.8% on LongMemEval), searches your project docs too, secrets masked, shareable across your PCs.",
     "Language": "Python",
-    "Link": "https://github.com/goyohan0611-png/graph-mind",
+    "Link": "https://github.com/goyohan0611-png/turnbook",
     "Category": "Knowledge & Memory"
   },
   {
@@ -23373,6 +23744,13 @@
     "Category": "Knowledge & Memory"
   },
   {
+    "API": "jzhao234/big-brain",
+    "Description": "Shared Markdown vault for AI assistants with 23 tools for notes, projects, tasks, search, backlinks, and vault health; works with existing Obsidian vaults.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/jzhao234/big-brain",
+    "Category": "Knowledge & Memory"
+  },
+  {
     "API": "kaaustubh/project-memory-mcp",
     "Description": "Persistent memory for coding agents in plain repo files (AGENTS.md, issues.jsonl): captures bugs, fixes, decisions and corrections and recalls them later.",
     "Language": "TypeScript",
@@ -23405,6 +23783,13 @@
     "Description": "Persistent reasoning memory for AI coding agents, with evidence provenance, typed belief relationships and a revisioned experience ledger. Uses PostgreSQL and Apache AGE.",
     "Language": "Rust",
     "Link": "https://github.com/kamysh/mimir",
+    "Category": "Knowledge & Memory"
+  },
+  {
+    "API": "kevmoz/macaroon-bible-evidence-mcp",
+    "Description": "Macaroon Bible Evidence: free, read-only Christian Scripture evidence over MCP -- exact Berean Standard Bible / World English Bible verse lookup, passage context, translation comparison, cross-references, keyword search and topic guides. Every response carries a source label, corpus version and deterministic content hash; no wallet, purchase or execution tool is exposed. Hosted remote server, no install, listed in the official MCP Registry as `com.macaroonnetwork/bible-evidence`: `https://api.macaroonnetwork.com/mcp-faith-evidence-v1/mcp/`",
+    "Language": "Python",
+    "Link": "https://github.com/kevmoz/macaroon-bible-evidence-mcp",
     "Category": "Knowledge & Memory"
   },
   {
@@ -27055,6 +27440,13 @@
     "Category": "Monitoring"
   },
   {
+    "API": "dotcom-tools/mcp",
+    "Description": "Website and network tests from 30+ locations: page speed with Core Web Vitals and Lighthouse, ping, traceroute, DNS, web, mail and FTP servers, email blacklists and streaming, with a verdict per location. Hosted at `https://www.dotcom-tools.com/mcp` (OAuth or API key), or `npx -y @dotcom-tools/mcp`.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/dotcom-tools/mcp",
+    "Category": "Monitoring"
+  },
+  {
     "API": "dragogargo/mcp-sysmon",
     "Description": "Local system monitoring (CPU, memory, swap, disk, network) and process management: find resource-hungry processes, diagnose slowdowns and kill processes.",
     "Language": "Python",
@@ -27678,6 +28070,13 @@
     "Category": "Multimedia Process"
   },
   {
+    "API": "AceDataCloud/FishMCP",
+    "Description": "Fish Audio text-to-speech with preset and cloned voices through Ace Data Cloud. `uvx mcp-fish`",
+    "Language": "Python",
+    "Link": "https://github.com/AceDataCloud/FishMCP",
+    "Category": "Multimedia Process"
+  },
+  {
     "API": "AceDataCloud/MCPSuno",
     "Description": "Suno AI music generation, lyrics, covers and vocal extraction via the Ace Data Cloud API.",
     "Language": "Python",
@@ -27832,6 +28231,13 @@
     "Category": "Multimedia Process"
   },
   {
+    "API": "ColinGPT9/clips-studio",
+    "Description": "Drive the Clips Kitty desktop clipper over stdio: queue a Twitch, Kick or YouTube VOD or a local video, start the queue, follow the job, list the 9:16 clips it picked, read their captions, schedule posts to the user's own connected accounts and read each post's live link. Transcription, highlight picking and speaker tracking run on the user's PC.",
+    "Language": "Python",
+    "Link": "https://github.com/ColinGPT9/clips-studio",
+    "Category": "Multimedia Process"
+  },
+  {
     "API": "DareDev256/fcpxml-mcp-server",
     "Description": "Parse, edit and generate Final Cut Pro FCPXML timelines: health checks, flash frame detection, chapter markers, rough cuts and NLE export.",
     "Language": "Python",
@@ -27871,6 +28277,13 @@
     "Description": "AI media generation (Flux, Veo, Suno) with cost controls: upfront price quotes, budget enforcement and reserve-burn-refund billing.",
     "Language": "Python",
     "Link": "https://github.com/elestirelbilinc-sketch/vap-showcase",
+    "Category": "Multimedia Process"
+  },
+  {
+    "API": "fetchtranscript/mcp-server",
+    "Description": "YouTube transcripts (text, timestamped JSON or SRT, any caption language), video metadata, chapters, comments, channel videos and search, via the FetchTranscript API.",
+    "Language": "Python",
+    "Link": "https://github.com/fetchtranscript/mcp-server",
     "Category": "Multimedia Process"
   },
   {
@@ -28452,6 +28865,13 @@
     "Description": "Accessibility-first computer use on macOS, Windows and Linux: element IDs instead of pixels, background input, a pointer overlay and its own Chrome tab group.",
     "Language": "TypeScript",
     "Link": "https://github.com/munimtechnologies/munim-computer-use",
+    "Category": "OS Automation"
+  },
+  {
+    "API": "OgnjenAdzic28/hush",
+    "Description": "The fastest computer use for agents on macOS and Linux, and it runs in the background. Agents read any app as a short text outline and act on it in about 178 ms per round, without taking focus or moving your pointer.",
+    "Language": "Rust",
+    "Link": "https://github.com/OgnjenAdzic28/hush",
     "Category": "OS Automation"
   },
   {
@@ -30940,6 +31360,13 @@
     "Category": "Other Tools and Integrations"
   },
   {
+    "API": "mtangoz/grill",
+    "Description": "A second opinion on a decision or plan from a different AI company: an outside judge model argues the strongest case against it, names the cheapest test that would settle each challenge, and gives a verdict. Includes \"before you decide\" reflection and a look-back tool that scores your own decision records against what happened.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/mtangoz/grill",
+    "Category": "Other Tools and Integrations"
+  },
+  {
     "API": "Mtehabsim/ScreenPilot",
     "Description": "Control the GUI with mouse and keyboard tools for automation, education and experimentation.",
     "Language": "Python",
@@ -31231,6 +31658,13 @@
     "Description": "Inventory intelligence for Shopify and Amazon sellers: stockout risk, demand forecasts, purchase orders and sales analytics. Writes create drafts only.",
     "Language": "TypeScript",
     "Link": "https://github.com/ReplenishRadar/MCP",
+    "Category": "Other Tools and Integrations"
+  },
+  {
+    "API": "roarose/stemseal",
+    "Description": "Verified, sha256-locked calculation cells (wages, VAT, currency, growth rates, margins, percentiles) that small local LLMs call instead of guessing. Per-model guides repair common tool-call mistakes; a missing cell becomes a request.",
+    "Language": "Python",
+    "Link": "https://github.com/roarose/stemseal",
     "Category": "Other Tools and Integrations"
   },
   {
@@ -33103,6 +33537,13 @@
     "Category": "Search & Data Extraction"
   },
   {
+    "API": "cleanedweb/cleanedweb-mcp",
+    "Description": "Find and run maintained REST APIs that return structured records (listings, products, jobs, articles, reviews, profiles) from public websites. Hosted at `https://api.cleanedweb.com/mcp` with OAuth, or run the stdio proxy with `npx -y @cleanedweb/mcp`.",
+    "Language": "Python",
+    "Link": "https://github.com/cleanedweb/cleanedweb-mcp",
+    "Category": "Search & Data Extraction"
+  },
+  {
     "API": "comparedge/mcp-server-comparedge",
     "Description": "Plans, prices, hidden costs, alternatives and comparisons for SaaS, AI and LLM tools.",
     "Language": "TypeScript",
@@ -33513,6 +33954,13 @@
     "Description": "Unsplash image search.",
     "Language": "Python",
     "Link": "https://github.com/hellokaton/unsplash-mcp-server",
+    "Category": "Search & Data Extraction"
+  },
+  {
+    "API": "heyyviv/web-shooter",
+    "Description": "Fast, low-token web reader and focused crawler. Returns query-ranked passages instead of whole pages; reads PDFs and JavaScript pages (headless Chrome), no API key.",
+    "Language": "Rust",
+    "Link": "https://github.com/heyyviv/web-shooter",
     "Category": "Search & Data Extraction"
   },
   {
@@ -33999,6 +34447,13 @@
     "Category": "Search & Data Extraction"
   },
   {
+    "API": "mambalabsdev/mcp-job-posting-liveness-checker",
+    "Description": "Check if job postings are still open, with posted date and age in days",
+    "Language": "TypeScript",
+    "Link": "https://github.com/mambalabsdev/mcp-job-posting-liveness-checker",
+    "Category": "Search & Data Extraction"
+  },
+  {
     "API": "mambalabsdev/mcp-personal-email-to-company-resolver",
     "Description": "Find the likely employer behind a Gmail or other free mail signup, with a confidence.",
     "Language": "TypeScript",
@@ -34031,6 +34486,13 @@
     "Description": "Ticketmaster events with price ranges on your own Discovery API key",
     "Language": "TypeScript",
     "Link": "https://github.com/mambalabsdev/mcp-ticketmaster-event-prices",
+    "Category": "Search & Data Extraction"
+  },
+  {
+    "API": "mambalabsdev/mcp-youtube-shorts-scraper",
+    "Description": "YouTube Shorts with exact views, likes, comments, and publish dates.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/mambalabsdev/mcp-youtube-shorts-scraper",
     "Category": "Search & Data Extraction"
   },
   {
@@ -34503,6 +34965,13 @@
     "Category": "Search & Data Extraction"
   },
   {
+    "API": "serper-live/serper-live-mcp",
+    "Description": "Live Google search via the Serper.live SERP API: organic results with positions for a country, language and device, a domain's rank for a keyword, and the open markets. Every search is fresh, usually 2–3 seconds per page.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/serper-live/serper-live-mcp",
+    "Category": "Search & Data Extraction"
+  },
+  {
     "API": "shariqriazz/google-ai-search-mcp",
     "Description": "Search, documentation retrieval, code analysis and architecture research powered by Google's Vertex AI or the Gemini API.",
     "Language": "TypeScript",
@@ -34622,6 +35091,13 @@
     "Category": "Search & Data Extraction"
   },
   {
+    "API": "svenkroll/mcp-gemini-search",
+    "Description": "Google web search through Gemini's Grounding with Google Search: returns Gemini's answer, the cited sources with resolved URLs and the search queries Gemini ran. Optional `analyze_url` tool. Self-hosted via stdio or Streamable HTTP with bearer auth, multi-arch container image.",
+    "Language": "Python",
+    "Link": "https://github.com/svenkroll/mcp-gemini-search",
+    "Category": "Search & Data Extraction"
+  },
+  {
     "API": "takashiishida/arxiv-latex-mcp",
     "Description": "Get the LaTeX source of arXiv papers to handle mathematical content and equations.",
     "Language": "Python",
@@ -34713,6 +35189,13 @@
     "Category": "Search & Data Extraction"
   },
   {
+    "API": "UniqueDomains/mcp-server",
+    "Description": "51 read-only tools over a daily record of 37 million domain names: status, WHOIS record, nine registrars' prices, renewal traps, auctions and sales totals. Free, no key. Runs with npx or hosted at https://mcp.unique.domains/mcp.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/UniqueDomains/mcp-server",
+    "Category": "Search & Data Extraction"
+  },
+  {
     "API": "urlbox/urlbox-mcp-server",
     "Description": "Generate and manage screenshots, PDFs and videos, analyze screenshots with AI and extract web content as Markdown, metadata or HTML via the Urlbox API.",
     "Language": "TypeScript",
@@ -34766,6 +35249,13 @@
     "Description": "Web search across DuckDuckGo, Bing, Google, Brave, Wikipedia, arXiv, YouTube and Reddit with deep page browsing. Instructs LLMs to search before answering.",
     "Language": "Python",
     "Link": "https://github.com/wd041216-bit/free-web-search-ultimate",
+    "Category": "Search & Data Extraction"
+  },
+  {
+    "API": "wdfdaivd/skilltide-mcp",
+    "Description": "Search 7,627 MCP servers, agent skills and 1,675 AI tools by what you are trying to do; read-only, every entry links back to its source.",
+    "Language": "Python",
+    "Link": "https://github.com/wdfdaivd/skilltide-mcp",
     "Category": "Search & Data Extraction"
   },
   {
@@ -35714,6 +36204,13 @@
     "Category": "Security"
   },
   {
+    "API": "Guard-Core/guard-core-mcp",
+    "Description": "Security answers from the libraries actually installed in your interpreter: SecurityConfig validation that catches unknown keys pydantic silently drops, docs search over the vendored corpus, live detection through guard-core's real engine and verified setup guidance for FastAPI, Flask, Django, Express, Fastify, NestJS, Hono, Gin, Fiber, Echo, Laravel, Symfony and more.",
+    "Language": "Python",
+    "Link": "https://github.com/Guard-Core/guard-core-mcp",
+    "Category": "Security"
+  },
+  {
     "API": "GUCCI-atlasv/skillssafe-mcp",
     "Description": "Scan SKILL.md files, MCP configs and system prompts for credential theft, prompt injection, zero-width character attacks and ClawHavoc indicators.",
     "Language": "TypeScript",
@@ -36320,6 +36817,13 @@
     "Description": "Local static scanner that checks npm and PyPI packages, MCP servers, agent skills and git repos before an agent installs them. It never runs the code or calls an LLM, and every finding cites a file and line.",
     "Language": "Python",
     "Link": "https://github.com/pezhik/skilltotal",
+    "Category": "Security"
+  },
+  {
+    "API": "Phygital-Brain/phygital-key-mcp",
+    "Description": "Human-in-the-loop approval: a person approves the exact AI action with a passkey, and any service can check the signed approval offline.",
+    "Language": "Rust",
+    "Link": "https://github.com/Phygital-Brain/phygital-key-mcp",
     "Category": "Security"
   },
   {
@@ -37107,6 +37611,13 @@
     "Category": "Social Media"
   },
   {
+    "API": "commentkeyword/agent-toolkit",
+    "Description": "Create, re-target, pause and delete Instagram comment-to-DM keyword automations in CommentKeyword, including one armed for the next post or reel. Ships with an agent skill that writes the \"comment X\" CTA and the DM.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/commentkeyword/agent-toolkit",
+    "Category": "Social Media"
+  },
+  {
     "API": "conorbronsdon/postlint-mcp",
     "Description": "Check posts against real character limits before publishing on X, Bluesky, LinkedIn, Threads, Mastodon and Discord, including URL and emoji weighting.",
     "Language": "TypeScript",
@@ -37793,6 +38304,13 @@
     "Category": "Sports"
   },
   {
+    "API": "futureweb/intervals-mcp-server",
+    "Description": "Self-hosted Intervals.icu server: training analytics (plan vs. execution, load, intensity distribution, recovery, fueling, durability), all custom fields and streams, Garmin metrics via the Garmin Intervals Bridge; read-only by default, built-in OAuth for remote clients.",
+    "Language": "Python",
+    "Link": "https://github.com/futureweb/intervals-mcp-server",
+    "Category": "Sports"
+  },
+  {
     "API": "googlarz/suunto-mcp",
     "Description": "Suunto watch data via the Suunto API: workouts, time-series samples, FIT decoding, GPX export, 24/7 activity, sleep and recovery/HRV.",
     "Language": "TypeScript",
@@ -37993,6 +38511,13 @@
     "Description": "WHOOP recovery, sleep, strain and workouts with trend analysis, lag-aware correlations, training load and full-history export, plus a demo mode.",
     "Language": "Python",
     "Link": "https://github.com/rajdeepmondaldotcom/whoop-mcp-server",
+    "Category": "Sports"
+  },
+  {
+    "API": "rapidoddsapi/rapidoddsapi-mcp",
+    "Description": "Bookmaker odds from 100+ sportsbooks (AU, US, EU) via RapidOddsAPI: odds comparison, futures, arbitrage and value bet finders, live scores and player stats.",
+    "Language": "Python",
+    "Link": "https://github.com/rapidoddsapi/rapidoddsapi-mcp",
     "Category": "Sports"
   },
   {
@@ -38351,6 +38876,13 @@
     "Language": "Go",
     "Link": "https://github.com/ybouhjira/claude-code-tts",
     "Category": "Text-to-Speech"
+  },
+  {
+    "API": "Caravaca-Labs/pagetranslate-mcp",
+    "Description": "Translate local PDF, scanned PDF, DOCX and EPUB files into 70+ languages with PageTranslate and get the same kind of file back with its layout kept; uploading returns the exact price before anything is charged.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/Caravaca-Labs/pagetranslate-mcp",
+    "Category": "Translation Services"
   },
   {
     "API": "KyaniteLabs/DialectOS",
@@ -39372,6 +39904,13 @@
     "Description": "Google Tasks API: manage task lists, and create and organize tasks with due dates, notes and subtasks.",
     "Language": "TypeScript",
     "Link": "https://github.com/A1-x-Tech/mcp-google-tasks",
+    "Category": "Workplace & Productivity"
+  },
+  {
+    "API": "acidvegas/kanopy",
+    "Description": "Self-hosted kanban board built for AI agents: built-in MCP with lean tool definitions, task claims so parallel agents never collide, stale-edit protection, project-scoped API tokens, and a web UI for the humans.",
+    "Language": "Python",
+    "Link": "https://github.com/acidvegas/kanopy",
     "Category": "Workplace & Productivity"
   },
   {
