@@ -21,6 +21,7 @@ const componentMap: Record<string, React.ComponentType<any>> = {
   'social-preview': dynamic(() => import('./components/SocialPreview')),
   'api-templates': dynamic(() => import('./components/ApiTemplates')),
   'collab': dynamic(() => import('./components/Collab')),
+  'transfer': dynamic(() => import('./components/Transfer')),
   'public-apis': dynamic(() => import('./components/PublicApisRegistry')),
   'mcp-registry': dynamic(() => import('./components/McpToolsRegistry')),
   'heic-converter': dynamic(() => import('./components/HeicConverter')),

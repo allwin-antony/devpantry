@@ -226,6 +226,15 @@ const toolsData: ToolItem[] = [
     badge: 'Beta',
     featured: false,
   },
+  {
+    slug: 'transfer',
+    name: 'Encrypted P2P File Transfer',
+    description: 'Stream large files directly browser-to-browser via WebRTC DataChannels with 256-bit AES-GCM client-side encryption and zero server storage.',
+    category: 'Collaboration',
+    icon: 'Share2',
+    badge: 'P2P',
+    featured: false,
+  },
 ];
 
 export function getAllTools(): ToolItem[] {

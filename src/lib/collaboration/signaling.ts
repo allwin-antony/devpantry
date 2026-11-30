@@ -21,6 +21,7 @@ export class SignalingClient {
   /** True once the WebSocket has successfully opened at least once in this session. */
   private hasConnectedOnce = false;
 
+  public onOpen?: () => void;
   public onReconnecting?: (attempt: number, maxAttempts: number) => void;
   public onReconnectFailed?: () => void;
   
@@ -66,6 +67,7 @@ export class SignalingClient {
       this.autoRetryCount = 0; // reset on successful connection
       this.startHeartbeat();
       this.flushQueue();
+      this.onOpen?.();
     };
 
     this.ws.onmessage = (event) => {
@@ -85,8 +87,7 @@ export class SignalingClient {
     };
 
     this.ws.onerror = () => {
-      // onclose will also fire after onerror, so we only clean up here
-      this.cleanupConnection();
+      // Let onclose handle cleanup and retry so its handler is not cleared prematurely
     };
   }
 
