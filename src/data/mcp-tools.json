@@ -28266,6 +28266,13 @@
     "Category": "Multimedia Process"
   },
   {
+    "API": "editin-labs/editin-record",
+    "Description": "Open-source AI screen recorder: agents record 60 fps web demos with auto-zoom and 9:16 exports.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/editin-labs/editin-record",
+    "Category": "Multimedia Process"
+  },
+  {
     "API": "editmamei/editmamei",
     "Description": "Natural-language interface for Adobe Photoshop that plans edits and executes them with native Photoshop tools rather than generative AI.",
     "Language": "TypeScript",
