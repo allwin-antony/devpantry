@@ -134,8 +134,12 @@ export default function McpToolsRegistry() {
     return filteredData.slice(startIndex, startIndex + itemsPerPage);
   }, [filteredData, currentPage]);
 
+  const [copiedLink, setCopiedLink] = useState<string | null>(null);
+
   const handleCopyInstall = (link: string) => {
     navigator.clipboard.writeText(link);
+    setCopiedLink(link);
+    setTimeout(() => setCopiedLink(null), 1800);
     triggerFeedbackNudge('mcp-registry-copy');
   };
 
@@ -225,16 +229,25 @@ export default function McpToolsRegistry() {
                 currentData.map((api, index) => (
                   <tr key={index} className="hover:bg-[var(--bg-sidebar)] transition-colors">
                     <td className="py-3 px-4 align-top">
-                      <a
-                        href={api.Link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => handleCopyInstall(api.Link)}
-                        className="font-medium text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-300 flex flex-wrap items-center gap-1.5 break-all"
-                      >
-                        {api.API}
-                        <ExternalLink className="w-3.5 h-3.5 flex-shrink-0" />
-                      </a>
+                      <div className="flex items-start justify-between gap-2">
+                        <a
+                          href={api.Link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-300 flex flex-wrap items-center gap-1.5 break-all"
+                        >
+                          {api.API}
+                          <ExternalLink className="w-3.5 h-3.5 flex-shrink-0" />
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => handleCopyInstall(api.Link)}
+                          aria-label={`Copy URL for ${api.API}`}
+                          className="px-2 py-0.5 text-[11px] font-mono rounded border border-[var(--border-dev)] bg-[var(--bg-sidebar)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] shrink-0 cursor-pointer"
+                        >
+                          {copiedLink === api.Link ? 'Copied' : 'Copy'}
+                        </button>
+                      </div>
                     </td>
                     <td className="py-3 px-4 text-[var(--text-secondary)]">
                       {api.Description.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, i) => {

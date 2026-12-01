@@ -34,11 +34,15 @@ export const Header: React.FC = () => {
 
   const [isMoreMenuOpen, setIsMoreMenuOpen] = useState(false);
   const moreMenuRef = useRef<HTMLDivElement>(null);
+  const moreButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const closeMenus = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
-      setIsMoreMenuOpen(false);
+      if (isMoreMenuOpen) {
+        setIsMoreMenuOpen(false);
+        moreButtonRef.current?.focus();
+      }
       if (isMobileMenuOpen) {
         setIsMobileMenuOpen(false);
         mobileMenuButtonRef.current?.focus();
@@ -46,7 +50,7 @@ export const Header: React.FC = () => {
     };
     window.addEventListener('keydown', closeMenus);
     return () => window.removeEventListener('keydown', closeMenus);
-  }, [isMobileMenuOpen]);
+  }, [isMobileMenuOpen, isMoreMenuOpen]);
 
   // Close dropdown on click outside
   useEffect(() => {
@@ -76,6 +80,7 @@ export const Header: React.FC = () => {
         { href: '/tools/public-apis', label: 'Public APIs Registry', shortLabel: 'APIs', icon: Globe },
         { href: '/tools/mcp-registry', label: 'AI MCP Registry', shortLabel: 'MCP', icon: Blocks },
         { href: '/tools/json-to-ts-zod', label: 'JSON to TS & Zod', shortLabel: 'JSON', icon: Braces },
+        { href: '/tools/json-to-zod', label: 'JSON to Zod Schema', shortLabel: 'Zod', icon: Braces },
         { href: '/tools/social-preview', label: 'Social Preview', shortLabel: 'Social', icon: Share2 },
       ],
     },
@@ -86,7 +91,9 @@ export const Header: React.FC = () => {
         { href: '/tools/image-to-pdf', label: 'Image to PDF', shortLabel: 'PDF', icon: FileText },
         { href: '/tools/heic-converter', label: 'HEIC Converter', shortLabel: 'HEIC', icon: ImageIcon },
         { href: '/tools/image-compressor', label: 'Image Compressor', shortLabel: 'Compress', icon: HardDrive },
+        { href: '/tools/png-to-webp', label: 'PNG to WebP', shortLabel: 'WebP', icon: HardDrive },
         { href: '/tools/image-resizer', label: 'Image Resizer', shortLabel: 'Resize', icon: Maximize },
+        { href: '/tools/exif-stripper', label: 'EXIF & GPS Stripper', shortLabel: 'EXIF', icon: Eraser },
         { href: '/tools/compress-pdf', label: 'Compress PDF', shortLabel: 'PDF ↓', icon: Settings },
         { href: '/tools/merge-pdf', label: 'Merge PDF', shortLabel: 'Merge', icon: FileText },
         { href: '/tools/passport-photo-maker', label: 'Passport Photos', shortLabel: 'Passport', icon: Scissors },
@@ -96,12 +103,14 @@ export const Header: React.FC = () => {
       label: 'Mocking',
       items: [
         { href: '/tools/api-templates', label: 'API Templates', shortLabel: 'Mocks', icon: Radio },
+        { href: '/tools/mock-data#schema-builder', label: 'Custom Schema Builder', shortLabel: 'Schema', icon: Database },
       ],
     },
     {
-      label: 'Collab & Guides',
+      label: 'Collaboration & Guides',
       items: [
         { href: '/tools/collab', label: 'Collaborative Editor', shortLabel: 'Collab', icon: Users },
+        { href: '/tools/transfer', label: 'P2P File Transfer', shortLabel: 'Transfer', icon: Share2 },
         { href: '/guides', label: 'Engineering Guides', shortLabel: 'Guides', icon: BookOpen },
       ],
     },
@@ -118,39 +127,36 @@ export const Header: React.FC = () => {
   return (
     <>
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-1 focus:left-2 focus:z-50 focus:bg-[var(--bg-panel)] focus:p-3 focus:rounded-lg">Skip to content</a>
-      <header className="w-full h-12 bg-[var(--bg-panel)] border-b border-[var(--border-dev)] px-3 sm:px-4 flex items-center justify-between gap-3 select-none shrink-0 z-30 transition-colors shadow-xs font-mono relative">
+      <header className="w-full h-14 bg-[var(--bg-panel)] border-b border-[var(--border-dev)] px-4 sm:px-6 flex items-center justify-between gap-3 select-none shrink-0 z-30 transition-colors font-sans relative">
         {/* Left: Brand */}
         <div className="flex items-center gap-3 shrink-0">
           <Link href="/" className="flex items-center gap-2.5 group cursor-pointer">
             <div className="w-6 h-6 flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
-              <DevPantryLogo size={24} className="w-6 h-6 drop-shadow-sm" />
+              <DevPantryLogo size={24} className="w-6 h-6" />
             </div>
-            <span className="font-bold text-xs tracking-tight text-[var(--text-primary)] font-mono">
-              DEVPANTRY<span className="text-blue-500 dark:text-blue-400">.COM</span>
+            <span className="font-semibold text-base tracking-tight text-[var(--text-primary)]">
+              DevPantry
             </span>
           </Link>
         </div>
 
-        {/* Center: Top Navigation Tabs (Exact h-8 height, zero-scroll & clutter-free across laptops and desktops) */}
-        <nav aria-label="Main navigation" className="hidden xl:flex items-center h-8 bg-[var(--bg-sidebar)] p-0.5 rounded-lg border border-[var(--border-dev)] text-xs gap-0.5 shrink-0">
+        {/* Center: Top Navigation Tabs */}
+        <nav aria-label="Main navigation" className="hidden xl:flex items-center h-9 bg-[var(--bg-sidebar)] p-0.5 rounded-[4px] border border-[var(--border-dev)] text-xs gap-0.5 shrink-0 font-mono">
           {mainNavItems.map(item => {
             const Icon = item.icon;
             const isActive = item.href === '/'
               ? pathname === '/'
               : item.href === '/tools'
                 ? pathname === '/tools'
-              : item.href === '/tools/background-remover'
-                ? (pathname === '/tools/background-remover' || pathname === '/tools/image-resizer' || pathname === '/tools/image-compressor')
-              : item.href === '/tools/image-to-pdf'
-                ? (pathname === '/tools/image-to-pdf' || pathname === '/tools/merge-pdf' || pathname === '/tools/compress-pdf' || pathname === '/tools/passport-photo-maker')
                 : pathname.startsWith(item.href);
 
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`h-7 px-2 lg:px-2.5 rounded-md flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 text-xs ${isActive
-                    ? 'bg-rose-500/10 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 font-semibold shadow-xs'
+                aria-current={isActive ? 'page' : undefined}
+                className={`h-7 px-2.5 rounded-[4px] flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 text-xs ${isActive
+                    ? 'bg-[var(--accent-rose)]/12 text-[var(--accent-rose)] border border-[var(--accent-rose)]/40 font-semibold'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--pill-bg)] border border-transparent'
                   }`}
               >
@@ -163,8 +169,11 @@ export const Header: React.FC = () => {
 
           <div className="relative" ref={moreMenuRef}>
             <button
+              ref={moreButtonRef}
+              type="button"
               onClick={() => setIsMoreMenuOpen(prev => !prev)}
               aria-expanded={isMoreMenuOpen}
+              aria-haspopup="true"
               aria-controls="more-tools-menu"
               className={`h-7 px-2 lg:px-2.5 rounded-md flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 text-xs ${moreNavItems.some(item => pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href)))
                   ? 'text-rose-600 dark:text-rose-400 font-semibold'
@@ -191,6 +200,7 @@ export const Header: React.FC = () => {
                         <Link
                           key={item.href}
                           href={item.href}
+                          aria-current={isActive ? 'page' : undefined}
                           onClick={() => setIsMoreMenuOpen(false)}
                           className={`px-2.5 py-1.5 rounded-lg flex items-center gap-2.5 transition-colors text-xs ${isActive
                               ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 font-semibold'
@@ -244,36 +254,34 @@ export const Header: React.FC = () => {
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            className="h-11 w-11 flex items-center justify-center rounded-lg bg-[var(--bg-sidebar)] border border-[var(--border-dev)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-rose-500/40 transition-colors cursor-pointer"
+            className="h-8 w-8 flex items-center justify-center rounded-lg bg-[var(--bg-sidebar)] border border-[var(--border-dev)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-rose-500/40 transition-colors cursor-pointer"
           >
             {theme === 'dark' ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5 text-slate-700" />}
           </button>
 
-          {/* Mobile Menu Toggle (Only on <md) */}
+          {/* Mobile Menu Toggle (Only on <xl) */}
           <button
             ref={mobileMenuButtonRef}
             onClick={() => setIsMobileMenuOpen(prev => !prev)}
             aria-label={isMobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-navigation"
-            className="h-11 w-11 flex xl:hidden items-center justify-center rounded-lg bg-[var(--bg-sidebar)] border border-[var(--border-dev)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-rose-500/40 transition-colors cursor-pointer"
+            className="h-8 w-8 flex xl:hidden items-center justify-center rounded-lg bg-[var(--bg-sidebar)] border border-[var(--border-dev)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-rose-500/40 transition-colors cursor-pointer"
           >
             {isMobileMenuOpen ? <X className="w-3.5 h-3.5" /> : <Menu className="w-3.5 h-3.5" />}
           </button>
         </div>
       </header>
 
-      {/* Mobile Navigation Dropdown (<md) */}
+      {/* Mobile Navigation Dropdown (<xl) */}
       {isMobileMenuOpen && (
-        <nav id="mobile-navigation" aria-label="Mobile navigation" className="xl:hidden fixed top-12 left-0 right-0 z-40 max-h-[calc(100dvh-3rem)] overflow-y-auto overscroll-contain bg-[var(--bg-panel)] border-b border-[var(--border-dev)] shadow-xl p-3 flex flex-col gap-1 font-mono">
+        <nav id="mobile-navigation" aria-label="Mobile navigation" className="xl:hidden fixed top-14 left-0 right-0 z-40 max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain bg-[var(--bg-panel)] border-b border-[var(--border-dev)] shadow-xl p-3 flex flex-col gap-1 font-mono">
           {allNavItems.map(item => {
             const Icon = item.icon;
             const isActive = item.href === '/'
               ? pathname === '/'
-              : item.href === '/tools/background-remover'
-                ? (pathname === '/tools/background-remover' || pathname === '/tools/image-resizer' || pathname === '/tools/image-compressor')
-              : item.href === '/tools/image-to-pdf'
-                ? (pathname === '/tools/image-to-pdf' || pathname === '/tools/merge-pdf' || pathname === '/tools/compress-pdf' || pathname === '/tools/passport-photo-maker')
+              : item.href === '/tools'
+                ? pathname === '/tools'
                 : pathname.startsWith(item.href);
 
             return (

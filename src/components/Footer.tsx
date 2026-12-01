@@ -5,7 +5,7 @@ import { DevPantryLogo } from './DevPantryLogo';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="w-full shrink-0 border-t border-[var(--border-dev)] bg-[var(--bg-panel)] font-mono text-xs text-[var(--text-muted)] transition-colors">
+    <footer className="w-full shrink-0 border-t border-[var(--border-dev)] bg-[var(--bg-panel)] font-sans text-xs text-[var(--text-muted)] transition-colors">
       {/* Top Sitemap Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
@@ -187,7 +187,7 @@ export const Footer: React.FC = () => {
           {/* Column 5: Production API Mocks */}
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--text-primary)] tracking-wide uppercase">
-              <Radio className="w-3.5 h-3.5 text-violet-500" />
+              <Radio className="w-3.5 h-3.5 text-[var(--accent-rose)]" />
               <span>API Fixtures</span>
             </div>
             <ul className="flex flex-col gap-2 text-[11px]">
@@ -267,8 +267,8 @@ export const Footer: React.FC = () => {
           <div className="flex items-center gap-3">
             <Link href="/" className="flex items-center gap-2 group cursor-pointer">
               <DevPantryLogo size={18} className="w-4.5 h-4.5" />
-              <span className="font-bold text-xs text-[var(--text-primary)] font-mono">
-                DEVPANTRY<span className="text-blue-500">.COM</span>
+              <span className="font-semibold text-xs text-[var(--text-primary)] font-sans">
+                DevPantry
               </span>
             </Link>
             <span className="text-[var(--text-muted)]">|</span>

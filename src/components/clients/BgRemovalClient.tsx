@@ -1734,10 +1734,19 @@ export function BgRemovalClient({ initialMode = 'bg-removal', initialExportForma
               </div>
 
               <div
+                role="button"
+                tabIndex={0}
+                aria-label="Drop your image here or press Enter to browse file"
                 onDragOver={onDragOver}
                 onDragLeave={onDragLeave}
                 onDrop={onDrop}
                 onClick={() => fileInputRef.current?.click()}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    fileInputRef.current?.click();
+                  }
+                }}
                 className={`w-full max-w-xl p-8 rounded-xl border-2 border-dashed transition-all flex flex-col items-center justify-center text-center cursor-pointer group ${isDragging
                     ? 'border-rose-500 bg-rose-500/5 scale-[1.01]'
                     : 'border-[var(--border-dev)] bg-[var(--bg-panel)] hover:border-rose-500/50 hover:bg-[var(--bg-panel-hover)]'
@@ -1747,7 +1756,8 @@ export function BgRemovalClient({ initialMode = 'bg-removal', initialExportForma
                   ref={fileInputRef}
                   type="file"
                   accept="image/png,image/jpeg,image/webp,image/avif"
-                  className="hidden"
+                  className="sr-only"
+                  tabIndex={-1}
                   onChange={(e) => {
                     if (e.target.files && e.target.files[0]) {
                       handleFileSelect(e.target.files[0]);
@@ -3434,20 +3444,30 @@ export function BgRemovalClient({ initialMode = 'bg-removal', initialExportForma
 
       {/* FINAL EXPORT PREVIEW MODAL */}
       {previewModalOpen && finalExportUrl && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 animate-in fade-in duration-200">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="export-preview-modal-title"
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') setPreviewModalOpen(false);
+          }}
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 animate-in fade-in duration-200"
+        >
           <div className="w-full max-w-2xl bg-[var(--bg-panel)] border border-[var(--border-dev)] rounded-2xl shadow-2xl flex flex-col overflow-hidden max-h-[90vh]">
             {/* Modal Header */}
             <div className="h-12 px-4 border-b border-[var(--border-dev)] flex items-center justify-between bg-[var(--bg-panel-subtle)] shrink-0">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                <span className="text-xs font-bold text-[var(--text-primary)]">Final Export Preview</span>
+                <CheckCircle2 className="w-4 h-4 text-emerald-500" aria-hidden="true" />
+                <span id="export-preview-modal-title" className="text-xs font-bold text-[var(--text-primary)]">Final Export Preview</span>
                 <span className="text-[10px] px-2 py-0.5 rounded bg-[var(--bg-sidebar)] text-[var(--text-muted)] font-mono">
                   {exportDimensions?.width || targetWidth + paddingPx * 2} × {exportDimensions?.height || targetHeight + paddingPx * 2}px
                 </span>
               </div>
               <button
+                type="button"
+                aria-label="Close export preview"
                 onClick={() => setPreviewModalOpen(false)}
-                className="p-1 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--pill-bg)] cursor-pointer transition-colors"
+                className="p-2 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--pill-bg)] cursor-pointer transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>

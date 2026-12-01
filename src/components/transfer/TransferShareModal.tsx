@@ -34,6 +34,15 @@ export function TransferShareModal({
     }
   }, []);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const basePath = `/tools/transfer?room=${roomId}`;
@@ -42,16 +51,25 @@ export function TransferShareModal({
       ? `${origin}${basePath}#pwd=${encodeURIComponent(password)}`
       : `${origin}${basePath}`;
 
-  const handleCopy = (text: string, type: string) => {
-    navigator.clipboard.writeText(text);
-    triggerFeedbackNudge('transfer-copy-invite');
-    setCopiedType(type);
-    setTimeout(() => setCopiedType(null), 2000);
+  const handleCopy = async (text: string, type: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      triggerFeedbackNudge('transfer-copy-invite');
+      setCopiedType(type);
+      setTimeout(() => setCopiedType(null), 2000);
+    } catch {
+      // Clipboard API may be blocked in non-secure contexts
+    }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="fixed inset-0" onClick={onClose} />
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="transfer-share-modal-title"
+    >
+      <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
       <div className="relative w-full max-w-md rounded-2xl border border-[var(--border-dev)] bg-[var(--bg-panel)] shadow-2xl p-6 z-10 text-left animate-in zoom-in-95 duration-150">
         <div className="flex items-center justify-between pb-4 border-b border-[var(--border-dev)]">
           <div className="flex items-center gap-2.5">
@@ -59,7 +77,7 @@ export function TransferShareModal({
               <Share2 size={16} />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+              <h3 id="transfer-share-modal-title" className="text-sm font-semibold text-[var(--text-primary)]">
                 Share Encrypted Transfer Link
               </h3>
               <p className="text-[11px] text-[var(--text-secondary)]">
@@ -80,11 +98,12 @@ export function TransferShareModal({
         <div className="py-4 space-y-4">
           {/* Room ID */}
           <div>
-            <label className="text-xs font-medium text-[var(--text-secondary)] block mb-1.5">
+            <label htmlFor="share-modal-room-id" className="text-xs font-medium text-[var(--text-secondary)] block mb-1.5">
               Room ID
             </label>
             <div className="flex items-center gap-2">
               <input
+                id="share-modal-room-id"
                 type="text"
                 readOnly
                 value={roomId}
@@ -113,7 +132,7 @@ export function TransferShareModal({
           {/* Decryption Password (Fixed per room; rotate creates a new room) */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="text-xs font-medium text-[var(--text-secondary)]">
+              <label htmlFor="share-modal-password" className="text-xs font-medium text-[var(--text-secondary)]">
                 Room Password (Fixed)
               </label>
               <button
@@ -128,6 +147,7 @@ export function TransferShareModal({
             <div className="flex items-center gap-2">
               <div className="relative flex-1">
                 <input
+                  id="share-modal-password"
                   type={showPassword ? 'text' : 'password'}
                   readOnly
                   value={password}
@@ -169,7 +189,7 @@ export function TransferShareModal({
           {/* 1-Click Share Link */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="text-xs font-medium text-[var(--text-secondary)]">
+              <label htmlFor="share-modal-link" className="text-xs font-medium text-[var(--text-secondary)]">
                 Share Link
               </label>
               {password && (
@@ -186,6 +206,7 @@ export function TransferShareModal({
             </div>
             <div className="flex items-center gap-2">
               <input
+                id="share-modal-link"
                 type="text"
                 readOnly
                 value={fullUrl}

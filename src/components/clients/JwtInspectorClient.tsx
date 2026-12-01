@@ -320,7 +320,7 @@ export const JwtInspectorClient: React.FC<{ children?: React.ReactNode }> = ({ c
       newPayload[k] = parsed.payload[k];
     });
 
-    const updated = buildCompactJwt(parsed.header, newPayload, hmacSecret);
+    const updated = buildCompactJwt(parsed.header, newPayload, parsed.signatureB64 || '');
     setRawToken(updated);
     triggerCopy(updated, `Moved claim: ${claimKey}`);
   };

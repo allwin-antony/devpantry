@@ -56,7 +56,7 @@ export default function GuidesHubPage() {
         {GUIDES_DATA.map((guide) => (
           <article
             key={guide.slug}
-            className="flex flex-col justify-between p-6 rounded-xl bg-[var(--bg-panel)] border border-[var(--border-dev)] hover:border-rose-500/50 transition-all shadow-sm group"
+            className="flex flex-col justify-between p-6 rounded-lg bg-[var(--bg-panel)] border border-[var(--border-dev)] hover:border-[var(--accent-rose)]/50 transition-all shadow-xs group"
           >
             <div className="flex flex-col gap-4">
               {/* Category & Read Time */}

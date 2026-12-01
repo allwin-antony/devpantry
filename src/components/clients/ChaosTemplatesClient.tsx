@@ -345,10 +345,11 @@ export function ChaosTemplatesClient({ initialServiceId, initialMode }: ChaosTem
   // cURL generator
   const generatedCurl = useMemo(() => {
     const endpointUrl = isCustomMode ? 'https://api.myapp.com/v1/webhook' : (activeService.endpoints ? Object.values(activeService.endpoints)[0] : 'https://api.service.com/v1/endpoint');
+    const escapedJson = JSON.stringify(chaosPayload).replace(/'/g, "'\\''");
     return `curl -X POST "${endpointUrl}" \\
   -H "Authorization: Bearer ${(chaosPayload.access_token || 'sample_chaos_token_mock_auth_2026').slice(0, 32)}" \\
   -H "Content-Type: application/json" \\
-  -d '${JSON.stringify(chaosPayload).slice(0, 160)}...'`;
+  -d '${escapedJson}'`;
   }, [activeService, chaosPayload, isCustomMode]);
 
   const copyToClipboard = (text: string, id: string) => {
@@ -684,7 +685,7 @@ export function ChaosTemplatesClient({ initialServiceId, initialMode }: ChaosTem
                       How Custom Chaos Blueprints Work
                     </span>
                   </div>
-                  <span className="text-[10px] text-[var(--text-muted)] font-mono">
+                  <span className="text-[10px] text-slate-400 font-mono">
                     3 Simple Steps
                   </span>
                 </div>
@@ -714,7 +715,7 @@ export function ChaosTemplatesClient({ initialServiceId, initialMode }: ChaosTem
 
                 {/* Instant Sample Presets */}
                 <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-rose-500/20">
-                  <span className="text-[10px] text-[var(--text-muted)] font-bold font-mono mr-1">LOAD QUICK SAMPLE:</span>
+                  <span className="text-[10px] text-slate-400 font-bold font-mono mr-1">LOAD QUICK SAMPLE:</span>
                   <button
                     onClick={() => {
                       setCustomRawJson(SAMPLE_USER_JSON);
@@ -771,7 +772,7 @@ export function ChaosTemplatesClient({ initialServiceId, initialMode }: ChaosTem
               />
 
               <div className="flex items-center justify-between pt-2 border-t border-[var(--border-dev)] shrink-0">
-                <span className="text-[10px] text-[var(--text-muted)] font-mono">
+                <span className="text-[10px] text-slate-400 font-mono">
                   Press <strong className="text-emerald-400">Save Template</strong> in the top bar to keep it across sessions.
                 </span>
                 <button

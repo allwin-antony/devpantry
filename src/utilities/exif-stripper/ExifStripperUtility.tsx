@@ -136,6 +136,7 @@ export const ExifStripperUtility: React.FC<{ focus?: 'gps' | 'metadata' }> = ({ 
     setPreview(null);
     setMetadata(null);
     setStrippedBlobUrl(null);
+    setError('');
   };
 
   const hasGPS = metadata && (metadata.latitude !== undefined || metadata.GPSLatitude !== undefined);
@@ -162,8 +163,17 @@ export const ExifStripperUtility: React.FC<{ focus?: 'gps' | 'metadata' }> = ({ 
         {/* Left Column: Upload & Preview */}
         <div className="flex flex-col gap-4 min-h-[22rem] min-w-0">
           {!file ? (
-            <label className="flex-1 flex flex-col items-center justify-center border-2 border-dashed border-[var(--border-dev)] rounded-xl bg-[var(--bg-panel)] hover:bg-[var(--bg-sidebar)] transition-colors cursor-pointer group">
-              <input type="file" accept="image/jpeg, image/png, image/webp" className="hidden" onChange={handleFileChange} />
+            <label
+              className="flex-1 flex flex-col items-center justify-center border-2 border-dashed border-[var(--border-dev)] rounded-xl bg-[var(--bg-panel)] hover:bg-[var(--bg-sidebar)] transition-colors cursor-pointer group focus-within:ring-2 focus-within:ring-[var(--border-focus)]"
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => {
+                e.preventDefault();
+                if (e.dataTransfer.files?.length) {
+                  handleFileChange({ target: { files: e.dataTransfer.files } } as React.ChangeEvent<HTMLInputElement>);
+                }
+              }}
+            >
+              <input type="file" accept="image/jpeg, image/png, image/webp" className="sr-only" onChange={handleFileChange} />
               <div className="w-16 h-16 rounded-full bg-indigo-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                 <UploadCloud className="w-8 h-8 text-indigo-500" />
               </div>

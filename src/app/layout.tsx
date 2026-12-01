@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { ThemeProvider } from '../components/ThemeProvider';
-import { Header } from '../components/Header';
-import { Footer } from '../components/Footer';
+import { AppShell } from '../components/AppShell';
 import { FeedbackNudge } from '../components/FeedbackNudge';
 import { Analytics } from '../components/Analytics';
 
@@ -77,14 +76,28 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className="dark">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className="dark"
+      data-type="software"
+      data-radius="sharp"
+      data-ground="sage"
+      data-buttons="pill"
+      data-motion=""
+    >
       <head>
+        <meta name="site-kind" content="software" />
+        <meta name="page-type" content="software" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('m-enter','mo-js');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700);setTimeout(function(){document.documentElement.classList.add('mo-safe')},2500);",
+          }}
+        />
+        <script src="/assets/backgrounds/backgrounds.js" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -120,22 +133,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="h-screen w-full overflow-x-hidden flex flex-col bg-[var(--bg-app)] text-[var(--text-primary)] selection:bg-rose-500 selection:text-white bg-dev-grid transition-colors">
+      <body>
         <Analytics />
         <ThemeProvider>
-          {/* Top Developer Navigation */}
-          <Header />
-
-          {/* Main Viewport Container */}
-          <main id="main-content" tabIndex={-1} className="flex-1 min-h-0 overflow-y-auto min-w-0 flex flex-col relative overflow-x-hidden">
-            <div className="flex-1 shrink-0 flex flex-col min-w-0 w-full">
-              {children}
-            </div>
-            
-            {/* Global Footer */}
-            <Footer />
-          </main>
-
+          <AppShell>{children}</AppShell>
           {/* Non-intrusive feedback nudge — fires after tool success or 90s idle */}
           <FeedbackNudge />
         </ThemeProvider>

@@ -44,6 +44,7 @@ describe('Search visibility regressions', () => {
       if (entry.lastModified) assert.ok(Number.isFinite(new Date(entry.lastModified).getTime()));
     }
     assert.equal(entries.filter(entry => entry.url.endsWith('/tools/api-templates')).length, 1);
+    assert.equal(entries.filter(entry => entry.url === 'https://devpantry.com/tools/transfer').length, 1);
     assert.ok(!entries.some(entry => entry.url.includes('schema-builder')));
   });
 

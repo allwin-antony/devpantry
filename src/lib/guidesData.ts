@@ -194,7 +194,7 @@ async function createPdfFromImages(imageFiles: File[]) {
     category: 'WebRTC & P2P',
     readingTime: '8 min read',
     publishedDate: 'September 20, 2026',
-    updatedDate: 'October 2, 2026',
+    updatedDate: 'December 1, 2026',
     author: {
       name: 'DevPantry Engineering',
       role: 'Systems & Real-time Architecture',
@@ -217,7 +217,9 @@ async function createPdfFromImages(imageFiles: File[]) {
 
 DevPantry's collaborative editor uses a **WebSocket relay** hosted on a Cloudflare Durable Object. Every peer maintains a persistent WebSocket connection to the same Durable Object room. The DO fans out messages between all connected peers and persists encrypted update snapshots in its SQLite storage.
 
-Crucially, **all document data is encrypted client-side** using AES-GCM 256-bit keys derived from the room password via PBKDF2 (100,000 iterations). The Cloudflare relay only ever sees opaque Base64 ciphertext — it acts as a zero-knowledge relay and persistence layer.`,
+Crucially, **all document data is encrypted client-side** using AES-GCM 256-bit keys derived from the room password via PBKDF2 (100,000 iterations). The Cloudflare relay only ever sees opaque Base64 ciphertext — it acts as a zero-knowledge relay and persistence layer.
+
+For a one-time file handoff, [send files directly between browsers](/tools/transfer). The file transfer tool uses WebRTC to carry encrypted file data, whereas the collaborative editor relays and stores encrypted document updates.`,
         codeSnippet: {
           language: 'text',
           title: 'Relay Architecture (WebSocket Hub-and-Spoke)',

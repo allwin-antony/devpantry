@@ -60,7 +60,7 @@ export function IconsClient() {
   // SVG Customizer State
   const [iconSize, setIconSize] = useState<number>(32);
   const [strokeWidth, setStrokeWidth] = useState<number>(2);
-  const [iconColor, setIconColor] = useState<string>('#f43f5e');
+  const [iconColor, setIconColor] = useState<string>('#ff4a1f');
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const [copiedToast, setCopiedToast] = useState<string | null>(null);
 
@@ -399,7 +399,7 @@ export function MyComponent() {
     <div className="flex flex-col md:flex-row p-3 gap-3 font-mono relative items-start">
       {/* Toast Notification for Copied Feedback (Crystal Clear in Light & Dark Mode) */}
       {copiedToast && (
-        <div className="fixed bottom-6 right-6 z-50 bg-emerald-600 text-white px-4 py-2.5 rounded-lg shadow-xl shadow-emerald-500/20 flex items-center gap-2 text-xs font-bold font-sans animate-in fade-in slide-in-from-bottom-2 border border-emerald-400/40">
+        <div role="status" aria-live="polite" className="fixed bottom-6 right-6 z-50 bg-emerald-600 text-white px-4 py-2.5 rounded-lg shadow-xl shadow-emerald-500/20 flex items-center gap-2 text-xs font-bold font-sans animate-in fade-in slide-in-from-bottom-2 border border-emerald-400/40">
           <CheckCircle2 className="w-4 h-4 text-white" />
           <span>Copied <code className="bg-emerald-700/60 px-1.5 py-0.5 rounded font-mono text-[11px] text-white">{copiedToast}</code> to clipboard!</span>
         </div>
@@ -420,9 +420,10 @@ export function MyComponent() {
           </div>
 
           <div className="flex items-center gap-2">
-            <Search className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+            <Search className="w-3.5 h-3.5 text-[var(--text-muted)]" aria-hidden="true" />
             <input
               type="text"
+              aria-label="Filter icon collections"
               value={collectionSearch}
               onChange={e => setCollectionSearch(e.target.value)}
               placeholder="Search collections (Lucide, Tabler...)"
@@ -432,6 +433,7 @@ export function MyComponent() {
 
           {/* Category Dropdown */}
           <select
+            aria-label="Filter icon collections by category"
             value={selectedCategory}
             onChange={e => setSelectedCategory(e.target.value)}
             className="dev-input px-2 py-1 rounded text-xs bg-[var(--bg-sidebar)]"
@@ -447,35 +449,37 @@ export function MyComponent() {
           {filteredCollections.map(col => {
             const isSelected = col.prefix === selectedPrefix && !isMasterSearchActive;
             return (
-              <button
+              <div
                 key={col.prefix}
-                onClick={() => {
-                  handleSelectLibrary(col.prefix);
-                }}
-                className={`w-full text-left p-2.5 rounded-lg border transition-all flex flex-col gap-1 cursor-pointer ${
+                className={`w-full text-left p-2.5 rounded-lg border transition-all flex flex-col gap-1 ${
                   isSelected 
                     ? 'bg-[var(--bg-sidebar)] border-cyan-500 shadow-sm' 
                     : 'border-transparent hover:bg-[var(--bg-sidebar)]/60 text-[var(--text-secondary)]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-1">
-                  <Link 
-                    href={`/icons/${col.prefix}`}
-                    onClick={(e) => e.stopPropagation()}
-                    title={`View ${col.name} dedicated page`}
-                    className={`text-xs font-bold font-sans truncate hover:underline hover:text-cyan-500 transition-colors ${isSelected ? 'text-cyan-500' : 'text-[var(--text-primary)]'}`}
+                  <button
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => handleSelectLibrary(col.prefix)}
+                    className={`text-left text-xs font-bold font-sans truncate hover:underline cursor-pointer flex-1 min-w-0 ${isSelected ? 'text-cyan-500' : 'text-[var(--text-primary)]'}`}
                   >
                     {col.name}
-                  </Link>
-                  <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-[var(--pill-bg)] text-[var(--text-muted)] shrink-0">
+                  </button>
+                  <Link
+                    href={`/icons/${col.prefix}`}
+                    title={`Open ${col.name} dedicated page`}
+                    aria-label={`Open ${col.name} dedicated page`}
+                    className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[var(--pill-bg)] text-[var(--text-muted)] hover:text-cyan-500 shrink-0"
+                  >
                     {col.total_icons.toLocaleString()}
-                  </span>
+                  </Link>
                 </div>
                 <div className="text-[10px] text-[var(--text-muted)] truncate flex items-center justify-between">
                   <span>by {col.author}</span>
                   <span className="text-emerald-500 font-semibold">{col.license}</span>
                 </div>
-              </button>
+              </div>
             );
           })}
         </div>
@@ -496,14 +500,17 @@ export function MyComponent() {
             <div className="flex-1 relative">
               <input
                 type="text"
+                aria-label="Search all 353,000+ vector icons"
                 value={masterSearchQuery}
                 onChange={e => setMasterSearchQuery(e.target.value)}
                 placeholder="Search 353,000+ vector icons..."
                 className="dev-input w-full pl-8 pr-8 py-1.5 rounded-lg text-xs"
               />
-              <Search className="w-3.5 h-3.5 text-cyan-500 absolute left-2.5 top-2.5 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-cyan-500 absolute left-2.5 top-2.5 pointer-events-none" aria-hidden="true" />
               {masterSearchQuery && (
                 <button
+                  type="button"
+                  aria-label="Clear master icon search"
                   onClick={() => setMasterSearchQuery('')}
                   className="absolute right-2.5 top-2 text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
                   title="Clear Master Search"
@@ -515,6 +522,9 @@ export function MyComponent() {
           </div>
 
           <div className="flex items-center gap-2">
+            <Link href="/icons/catalog/1" className="text-[11px] font-sans text-[var(--accent-blue)] hover:underline">
+              Browse directory →
+            </Link>
             <span className="text-[11px] font-bold px-2 py-1 rounded bg-[var(--bg-sidebar)] border border-[var(--border-dev)] text-cyan-600 dark:text-cyan-400">
               {isMasterSearchActive ? `${totalCount} Master Matches` : 'Master Search: 353K+ SVGs'}
             </span>
@@ -526,7 +536,7 @@ export function MyComponent() {
           {/* Header Bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-2.5 border-b border-[var(--border-dev)]">
             <div className="flex items-center gap-2.5">
-              <h2 className="text-base font-bold text-[var(--text-primary)] font-sans">
+              <h1 className="text-base font-bold text-[var(--text-primary)] font-sans">
                 {isMasterSearchActive ? (
                   <span className="text-cyan-500 flex items-center gap-1.5">
                     <span>Global Results: &ldquo;{masterSearchQuery}&rdquo;</span>
@@ -534,7 +544,7 @@ export function MyComponent() {
                 ) : (
                   activeCollection.name
                 )}
-              </h2>
+              </h1>
 
               <span className="text-[10px] px-2 py-0.5 rounded font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/30">
                 {isMasterSearchActive

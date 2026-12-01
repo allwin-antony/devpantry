@@ -18,7 +18,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const saved = (localStorage.getItem('devpantry-theme') || localStorage.getItem('failstate-theme')) as Theme | null;
-    const initialTheme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    const initialTheme = saved || 'dark';
     setThemeState(initialTheme);
     applyTheme(initialTheme);
     setMounted(true);

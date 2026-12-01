@@ -6,7 +6,6 @@ import {
   Upload,
   Download,
   Lock,
-  ShieldCheck,
   Copy,
   Check,
   Share2,
@@ -18,6 +17,8 @@ import {
   HardDriveDownload,
   ArrowRight,
   RefreshCw,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import { deriveKey } from '@/lib/collaboration/crypto';
 import {
@@ -55,6 +56,21 @@ function formatSpeed(bps: number): string {
   return `${formatBytes(bps)}/s`;
 }
 
+function parseShareInput(raw: string): { room: string; pwd?: string } {
+  const trimmed = raw.trim();
+  if (trimmed.includes('room=') || trimmed.startsWith('http')) {
+    try {
+      const url = new URL(trimmed.startsWith('http') ? trimmed : `https://devpantry.com${trimmed.startsWith('/') ? '' : '/'}${trimmed}`);
+      const room = url.searchParams.get('room')?.trim().toUpperCase() || '';
+      const pwd = new URLSearchParams(url.hash.slice(1)).get('pwd') || undefined;
+      if (room) return { room, pwd };
+    } catch {
+      // Fall back to plain room ID
+    }
+  }
+  return { room: trimmed.toUpperCase() };
+}
+
 export function TransferClient() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -81,6 +97,7 @@ export function TransferClient() {
   // Receiver state
   const [joinRoomInput, setJoinRoomInput] = useState(urlRoom || '');
   const [joinPasswordInput, setJoinPasswordInput] = useState('');
+  const [showJoinPassword, setShowJoinPassword] = useState(false);
   const [receiverStatus, setReceiverStatus] = useState<PeerTransferStatus>('connecting');
   const [receiverError, setReceiverError] = useState<string | null>(null);
   const [manifestFiles, setManifestFiles] = useState<TransferFileMeta[]>([]);
@@ -323,13 +340,17 @@ export function TransferClient() {
     router.replace('/tools/transfer');
   };
 
-  const handleCopyShareLink = () => {
+  const handleCopyShareLink = async () => {
     if (typeof window === 'undefined' || !roomId || signalingState !== 'connected') return;
     const url = `${window.location.origin}/tools/transfer?room=${roomId}#pwd=${encodeURIComponent(password)}`;
-    navigator.clipboard.writeText(url);
-    triggerFeedbackNudge('transfer-copy-invite');
-    setCopiedLink(true);
-    setTimeout(() => setCopiedLink(false), 2000);
+    try {
+      await navigator.clipboard.writeText(url);
+      triggerFeedbackNudge('transfer-copy-invite');
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2000);
+    } catch {
+      // Clipboard API may be blocked in non-secure contexts
+    }
   };
 
   const handleDownloadFile = async (fileMeta: TransferFileMeta) => {
@@ -381,41 +402,32 @@ export function TransferClient() {
       ? `${window.location.origin}/tools/transfer?room=${roomId}#pwd=${encodeURIComponent(password)}`
       : '';
   const canDownload = receiverStatus === 'connected' || receiverStatus === 'completed' || receiverStatus === 'error';
+  const totalSelectedBytes = selectedFiles.reduce((sum, f) => sum + f.size, 0);
 
   return (
-    <div className="w-full max-w-5xl mx-auto px-4 py-8 sm:py-12">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-        <div>
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-medium mb-2">
-            <ShieldCheck size={14} />
-            <span>Zero-Knowledge P2P WebRTC</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] tracking-tight">
-            Encrypted Large File Transfer
-          </h2>
-          <p className="text-sm text-[var(--text-secondary)] mt-1">
-            Stream files directly browser-to-browser with 256-bit AES-GCM encryption and no server storage. Large downloads work best with direct-to-disk saving.
-          </p>
-        </div>
-
-        {mode !== 'idle' && (
+    <div>
+      {/* Transfer actions */}
+      {mode !== 'idle' && (
+        <div className="mb-4 flex sm:justify-end">
           <button
             type="button"
             onClick={handleReset}
-            className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--border-dev)] bg-[var(--bg-panel)] hover:bg-[var(--bg-sidebar)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--border-dev)] bg-[var(--bg-panel)] hover:bg-[var(--bg-sidebar)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
           >
             <RefreshCw size={14} />
             <span>New Transfer</span>
           </button>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* IDLE MODE: Choose Send or Receive */}
       {mode === 'idle' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Send Card */}
           <div
+            role="button"
+            tabIndex={0}
+            aria-label="Send files directly: drop files or press Enter to browse"
             onDragOver={(e) => {
               e.preventDefault();
               setIsDragging(true);
@@ -427,6 +439,12 @@ export function TransferClient() {
               handleFilePick(e.dataTransfer.files);
             }}
             onClick={() => fileInputRef.current?.click()}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                fileInputRef.current?.click();
+              }
+            }}
             className={`cursor-pointer rounded-2xl border-2 border-dashed p-8 flex flex-col items-center justify-center text-center transition-all min-h-[300px] ${
               isDragging
                 ? 'border-emerald-500 bg-emerald-500/5'
@@ -437,15 +455,19 @@ export function TransferClient() {
               ref={fileInputRef}
               type="file"
               multiple
-              className="hidden"
-              onChange={(e) => handleFilePick(e.target.files)}
+              tabIndex={-1}
+              className="sr-only"
+              onChange={(e) => {
+                handleFilePick(e.target.files);
+                e.target.value = '';
+              }}
             />
             <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500 mb-4">
               <Upload size={26} />
             </div>
-            <h3 className="text-lg font-semibold text-[var(--text-primary)]">
+            <h2 className="text-lg font-semibold text-[var(--text-primary)]">
               Send Files Directly
-            </h3>
+            </h2>
             <p className="text-sm text-[var(--text-secondary)] mt-1.5 max-w-xs">
               Drop any file or click to browse. Generates an encrypted share link immediately.
             </p>
@@ -460,9 +482,9 @@ export function TransferClient() {
               <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-500 mb-4">
                 <Download size={22} />
               </div>
-              <h3 className="text-lg font-semibold text-[var(--text-primary)]">
+              <h2 className="text-lg font-semibold text-[var(--text-primary)]">
                 Receive from a Room
-              </h3>
+              </h2>
               <p className="text-sm text-[var(--text-secondary)] mt-1">
                 Have a Room ID and decryption key? Enter them below to connect directly to the sender.
               </p>
@@ -476,30 +498,49 @@ export function TransferClient() {
               className="space-y-3 mt-6"
             >
               <div>
-                <label className="text-xs font-medium text-[var(--text-secondary)] block mb-1">
-                  Room ID
+                <label htmlFor="transfer-room-input" className="text-xs font-medium text-[var(--text-secondary)] block mb-1">
+                  Room ID or Share Link
                 </label>
                 <input
+                  id="transfer-room-input"
                   type="text"
                   required
-                  placeholder="e.g. X7K9P2M4"
+                  autoComplete="off"
+                  spellCheck={false}
+                  placeholder="e.g. X7K9P2M4 or paste full share link"
                   value={joinRoomInput}
-                  onChange={(e) => setJoinRoomInput(e.target.value.toUpperCase())}
+                  onChange={(e) => {
+                    const parsed = parseShareInput(e.target.value);
+                    setJoinRoomInput(parsed.room);
+                    if (parsed.pwd) setJoinPasswordInput(parsed.pwd);
+                  }}
                   className="w-full h-10 px-3 rounded-lg border border-[var(--border-dev)] bg-[var(--bg-app)] text-[var(--text-primary)] font-mono text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/40"
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-[var(--text-secondary)] block mb-1">
+                <label htmlFor="transfer-pwd-input" className="text-xs font-medium text-[var(--text-secondary)] block mb-1">
                   Decryption Password
                 </label>
-                <input
-                  type="password"
-                  required
-                  placeholder="Enter room password"
-                  value={joinPasswordInput}
-                  onChange={(e) => setJoinPasswordInput(e.target.value)}
-                  className="w-full h-10 px-3 rounded-lg border border-[var(--border-dev)] bg-[var(--bg-app)] text-[var(--text-primary)] font-mono text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/40"
-                />
+                <div className="relative">
+                  <input
+                    id="transfer-pwd-input"
+                    type={showJoinPassword ? 'text' : 'password'}
+                    required
+                    autoComplete="off"
+                    placeholder="Enter room password"
+                    value={joinPasswordInput}
+                    onChange={(e) => setJoinPasswordInput(e.target.value)}
+                    className="w-full h-10 pl-3 pr-9 rounded-lg border border-[var(--border-dev)] bg-[var(--bg-app)] text-[var(--text-primary)] font-mono text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/40"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowJoinPassword((prev) => !prev)}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                    aria-label={showJoinPassword ? 'Hide password' : 'Show password'}
+                  >
+                    {showJoinPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+                  </button>
+                </div>
               </div>
               <button
                 type="submit"
@@ -567,7 +608,7 @@ export function TransferClient() {
             </div>
 
             {senderError && (
-              <p className="text-xs text-rose-500">
+              <p role="alert" className="text-xs text-rose-500">
                 {senderError}{' '}
                 <button type="button" className="underline" onClick={() => void startSending(selectedFiles, lockToOnePeer)}>
                   Retry Room
@@ -584,11 +625,32 @@ export function TransferClient() {
           {/* Selected Files & Active Receivers */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Files List */}
-            <div className="rounded-2xl border border-[var(--border-dev)] bg-[var(--bg-panel)] p-5">
+            <div
+              onDragOver={(e) => {
+                e.preventDefault();
+                setIsDragging(true);
+              }}
+              onDragLeave={() => setIsDragging(false)}
+              onDrop={(e) => {
+                e.preventDefault();
+                setIsDragging(false);
+                handleFilePick(e.dataTransfer.files);
+              }}
+              className={`rounded-2xl border p-5 transition-colors ${
+                isDragging
+                  ? 'border-emerald-500 bg-emerald-500/5'
+                  : 'border-[var(--border-dev)] bg-[var(--bg-panel)]'
+              }`}
+            >
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-sm font-semibold text-[var(--text-primary)]">
-                  Shared Files ({selectedFiles.length})
-                </h3>
+                <div>
+                  <h2 className="text-sm font-semibold text-[var(--text-primary)]">
+                    Shared Files ({selectedFiles.length})
+                  </h2>
+                  <p className="text-[11px] font-mono text-[var(--text-secondary)]">
+                    Total payload: {formatBytes(totalSelectedBytes)} • Drop more files anytime
+                  </p>
+                </div>
                 <button
                   type="button"
                   disabled={isStartingSender}
@@ -601,8 +663,12 @@ export function TransferClient() {
                   ref={fileInputRef}
                   type="file"
                   multiple
-                  className="hidden"
-                  onChange={(e) => handleFilePick(e.target.files)}
+                  tabIndex={-1}
+                  className="sr-only"
+                  onChange={(e) => {
+                    handleFilePick(e.target.files);
+                    e.target.value = '';
+                  }}
                 />
               </div>
               <div className="space-y-2.5 max-h-72 overflow-y-auto">
@@ -639,10 +705,10 @@ export function TransferClient() {
             {/* Connected Receivers */}
             <div className="rounded-2xl border border-[var(--border-dev)] bg-[var(--bg-panel)] p-5">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-sm font-semibold text-[var(--text-primary)] flex items-center gap-2">
+                <h2 className="text-sm font-semibold text-[var(--text-primary)] flex items-center gap-2">
                   <Users size={15} className="text-cyan-500" />
                   <span>Connected Receivers ({peers.length})</span>
-                </h3>
+                </h2>
               </div>
 
               {peers.length === 0 ? (
@@ -670,7 +736,14 @@ export function TransferClient() {
                             {peer.status === 'transferring' && ` • ${formatSpeed(peer.speedBps)}`}
                           </span>
                         </div>
-                        <div className="w-full h-1.5 rounded-full bg-[var(--bg-sidebar)] overflow-hidden">
+                        <div
+                          role="progressbar"
+                          aria-label={`Transfer progress for peer ${peer.peerId.slice(0, 8)}`}
+                          aria-valuenow={pct}
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                          className="w-full h-1.5 rounded-full bg-[var(--bg-sidebar)] overflow-hidden"
+                        >
                           <div
                             className="h-full bg-emerald-500 transition-all duration-150"
                             style={{ width: `${pct}%` }}
@@ -713,22 +786,37 @@ export function TransferClient() {
             >
               <div className="text-center">
                 <Lock size={28} className="mx-auto text-cyan-500 mb-2" />
-                <h3 className="text-base font-semibold text-[var(--text-primary)]">
+                <h2 className="text-base font-semibold text-[var(--text-primary)]">
                   Enter Decryption Password
-                </h3>
+                </h2>
                 <p className="text-xs text-[var(--text-secondary)] mt-1">
                   Room <code className="font-mono">{joinRoomInput}</code> requires the sender&apos;s password to decrypt files.
                 </p>
               </div>
-              <input
-                type="password"
-                required
-                autoFocus
-                placeholder="Paste decryption password"
-                value={joinPasswordInput}
-                onChange={(e) => setJoinPasswordInput(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-[var(--border-dev)] bg-[var(--bg-app)] text-[var(--text-primary)] font-mono text-sm"
-              />
+              <div className="relative">
+                <label htmlFor="transfer-unlock-pwd" className="sr-only">
+                  Decryption Password
+                </label>
+                <input
+                  id="transfer-unlock-pwd"
+                  type={showJoinPassword ? 'text' : 'password'}
+                  required
+                  autoFocus
+                  autoComplete="off"
+                  placeholder="Paste decryption password"
+                  value={joinPasswordInput}
+                  onChange={(e) => setJoinPasswordInput(e.target.value)}
+                  className="w-full h-10 pl-3 pr-9 rounded-lg border border-[var(--border-dev)] bg-[var(--bg-app)] text-[var(--text-primary)] font-mono text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/40"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowJoinPassword((prev) => !prev)}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  aria-label={showJoinPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showJoinPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+                </button>
+              </div>
               <button
                 type="submit"
                 className="w-full h-10 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-semibold"
@@ -746,7 +834,10 @@ export function TransferClient() {
                   <span className="text-sm font-semibold text-[var(--text-primary)]">
                     Room <code className="font-mono text-cyan-500">{roomId}</code>
                   </span>
-                  <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--bg-sidebar)] border border-[var(--border-dev)] text-[var(--text-secondary)] capitalize">
+                  <span
+                    aria-live="polite"
+                    className="text-xs px-2 py-0.5 rounded-full bg-[var(--bg-sidebar)] border border-[var(--border-dev)] text-[var(--text-secondary)] capitalize"
+                  >
                     {receiverStatus}
                   </span>
                 </div>
@@ -758,7 +849,10 @@ export function TransferClient() {
               </div>
 
               {receiverError && (
-                <div className="p-3.5 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-500 text-xs flex items-center gap-2">
+                <div
+                  role="alert"
+                  className="p-3.5 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-500 text-xs flex items-center gap-2"
+                >
                   <AlertCircle size={16} className="shrink-0" />
                   <span>{receiverError}</span>
                 </div>
@@ -833,7 +927,14 @@ export function TransferClient() {
 
                         {(isDownloading || completed) && (
                           <div className="space-y-1">
-                            <div className="w-full h-2 rounded-full bg-[var(--bg-sidebar)] overflow-hidden">
+                            <div
+                              role="progressbar"
+                              aria-label={`Download progress for ${file.name}`}
+                              aria-valuenow={pct}
+                              aria-valuemin={0}
+                              aria-valuemax={100}
+                              className="w-full h-2 rounded-full bg-[var(--bg-sidebar)] overflow-hidden"
+                            >
                               <div
                                 className={`h-full transition-all duration-150 ${
                                   completed ? 'bg-emerald-500' : 'bg-cyan-500'

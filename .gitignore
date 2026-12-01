@@ -41,10 +41,14 @@ graphify-out/
 # Cloudflare Wrangler
 .wrangler/
 .dev.vars
-public/assets/
+public/assets/imgly-v1.7.0/
 public/models/
 *.tsbuildinfo
 
 # AI Agent runtime artifacts & scratch
 .agents/
+.gemini/
+.taste-skill/
+opencode.jsonc
+skills-lock.json
 

@@ -1,0 +1,384 @@
+/* Dealt palette: graphite-safety-orange | type: epilogue | radius: sharp | ground: sage */
+:root {
+  --p-bg: #18191b;
+  --p-surface: #222427;
+  --p-ink: #eff0f1;
+  --p-muted: #9c9ea3;
+  --p-accent: #ff4a1f;
+  --p-accent-ink: #18191b;
+  --p-action: #ff4a1f;
+  --p-action-ink: #18191b;
+  --p-inv-bg: #eff0f1;
+  --p-inv-surface: #dedfe0;
+  --p-inv-ink: #18191b;
+  --p-inv-muted: #5b5c5e;
+  --p-inv-accent: #18191b;
+  --p-inv-accent-ink: #eff0f1;
+  --p-inv-action: #18191b;
+  --p-inv-action-ink: #eff0f1;
+  --font-display: "Epilogue", system-ui, sans-serif;
+  --font-text: "Epilogue", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: 0.97;
+}
+
+/* Prevent Tailwind v4 logical inset utility (.start-*) from overriding grid-column-start */
+.start-1, .start-2, .start-3, .start-4, .start-5,
+.start-6, .start-7, .start-8, .start-9, .start-10 {
+  inset-inline-start: auto;
+}
+
+html.light {
+  --p-bg: #f6f6f4;
+  --p-surface: #ffffff;
+  --p-ink: #18191b;
+  --p-muted: #5b5c5e;
+  --p-accent: #d93812;
+  --p-accent-ink: #ffffff;
+  --p-action: #d93812;
+  --p-action-ink: #ffffff;
+  --p-inv-bg: #18191b;
+  --p-inv-surface: #222427;
+  --p-inv-ink: #eff0f1;
+  --p-inv-muted: #9c9ea3;
+  --p-inv-accent: #ff4a1f;
+  --p-inv-accent-ink: #18191b;
+  --p-inv-action: #ff4a1f;
+  --p-inv-action-ink: #18191b;
+}
+
+/* Theme toggle button in nav__actions */
+.dp-theme-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-btn, 4px);
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.dp-theme-btn:hover {
+  border-color: var(--ink);
+}
+@media (max-width: 639px) {
+  header.nav .nav__actions .dp-theme-btn,
+  header.nav .nav__actions .nav__link {
+    display: none;
+  }
+
+  header.nav:not(.is-open) .nav__actions .btn--primary {
+    padding-inline: 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  header.nav .nav__logo {
+    font-size: 16px;
+    gap: 6px;
+  }
+}
+
+/* Hero triptych collage pieces */
+.ly-collage {
+  container-type: inline-size;
+}
+.ly-collage .ly-piece {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.14), 0 22px 48px -22px rgb(0 0 0 / 0.45);
+}
+.ly-collage .ly-piece.dp-pc-jwt {
+  background: #1c1d20;
+  color: #eff0f1;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 4.5cqw 5cqw;
+  display: grid;
+  align-content: start;
+  gap: 2cqw;
+  font: 400 max(13px, 2cqw)/1.4 var(--font-mono);
+}
+.dp-pc-jwt__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 500 max(13px, 1.9cqw)/1.2 var(--font-text);
+  color: #9c9ea3;
+}
+.dp-pc-jwt__tag {
+  background: rgba(255, 74, 31, 0.18);
+  color: #ff7a5c;
+  padding: 0.6cqw 1.4cqw;
+  font-size: max(13px, 1.7cqw);
+}
+.dp-pc-jwt__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding-top: 1.6cqw;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.dp-pc-jwt__row b {
+  font-weight: 500;
+  color: #9c9ea3;
+}
+.dp-pc-jwt__row span {
+  color: #eff0f1;
+}
+.dp-pc-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.8cqw;
+  padding: 1cqw 0;
+}
+.dp-pc-icon-tile {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #eff0f1;
+}
+.dp-pc-icon-tile.is-selected {
+  background: rgba(255, 74, 31, 0.16);
+  border-color: #ff4a1f;
+  color: #ff7a5c;
+}
+
+.ly-collage .ly-piece.dp-pc-zod {
+  background: #ffffff;
+  color: #18191b;
+  padding: 4cqw 4.5cqw;
+  display: grid;
+  gap: 1.6cqw;
+  font: 400 max(13px, 1.9cqw)/1.4 var(--font-mono);
+}
+.dp-pc-zod__lbl {
+  font: 500 max(13px, 1.8cqw)/1.2 var(--font-text);
+  color: #5b5c5e;
+}
+.dp-pc-zod__line {
+  padding: 0.4cqw 0;
+  color: #18191b;
+}
+
+.ly-collage .ly-piece.dp-pc-img {
+  background: #1c1d20;
+  color: #eff0f1;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 3.5cqw 4cqw;
+  display: grid;
+  gap: 1.4cqw;
+  font: 400 max(13px, 1.9cqw)/1.3 var(--font-text);
+}
+.dp-pc-img__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dp-pc-img__save {
+  color: #86efac;
+  font-weight: 500;
+}
+
+.ly-collage .ly-piece.dp-pc-font {
+  background: #eff0f1;
+  color: #18191b;
+  padding: 5cqw;
+  display: grid;
+  gap: 1.8cqw;
+}
+.dp-pc-font__meta {
+  font: 500 max(13px, 1.8cqw)/1.2 var(--font-mono);
+  color: #5b5c5e;
+}
+.dp-pc-font__sample {
+  font: 500 max(22px, 5.2cqw)/1.1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.ly-collage .ly-piece.dp-pc-mock {
+  background: #1c1d20;
+  color: #eff0f1;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 4cqw;
+  display: grid;
+  gap: 1.4cqw;
+  font: 400 max(13px, 1.85cqw)/1.35 var(--font-mono);
+}
+.dp-pc-mock__item {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 1.2cqw;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 639px) {
+  .dp-pc-jwt__row:nth-of-type(n + 4) {
+    display: none;
+  }
+}
+
+/* app-frame recipe (sections-library.md) */
+.app.ui {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  margin-top: var(--s-7);
+  background: var(--u-bg);
+  border: 1px solid var(--u-border);
+  border-radius: var(--u-r);
+  box-shadow: var(--u-shadow);
+}
+.app > .app__pane {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.app > .app__pane + .app__pane {
+  border-left: 1px solid var(--u-line);
+}
+.app > .app__pane > .ui-panel {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.app > .app__pane::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 64px;
+  background: linear-gradient(transparent, var(--u-bg));
+  pointer-events: none;
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .app.ui {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+}
+@media (max-width: 1023px) {
+  .app.ui {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .app > .app__pane--list {
+    max-height: 252px;
+  }
+  .app > .app__pane--list::after {
+    display: none;
+  }
+  .app .ui-win__side {
+    display: none;
+  }
+  .app .ui-win__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app > .app__pane + .app__pane {
+    border-left: 0;
+    border-top: 1px solid var(--u-line);
+  }
+}
+@media (max-width: 639px) {
+  .app.ui {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .app > .app__pane--list {
+    display: none;
+  }
+  .app > .app__pane + .app__pane {
+    border-top: 0;
+  }
+}
+
+/* Keep background-ground sections aligned to exact 1H / 2H screens */
+main#top {
+  overflow-x: clip;
+}
+main > section:is(.bg-mist, .bg-band) {
+  --g-screen: calc(var(--h, 1) * 100svh);
+}
+@media (max-width: 639px) {
+  main > section:is(.bg-mist, .bg-band) {
+    --g-screen: calc(var(--hm, var(--h, 1)) * 100lvh);
+  }
+}
+
+/* Heading scale: h1 > h2 > h3 (all h3 one size) */
+.hero--triptych h1 {
+  font-size: clamp(36px, 3.1vw, 46px) !important;
+}
+main h2,
+.closing__cta h2 {
+  font-size: clamp(26px, 2.3vw, 36px) !important;
+}
+main h3,
+.faq__item h3 {
+  font-size: var(--t-card, 20px) !important;
+}
+#features .panel {
+  --p-h: 320px;
+}
+#assets .panel {
+  --p-h: 220px;
+}
+@media (min-width: 1024px) {
+  #assets .card {
+    min-height: 520px;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #assets {
+    --h: 2;
+  }
+}
+@media (max-width: 639px) {
+  #features .panel {
+    --p-h: 150px;
+  }
+  #features .stage {
+    --fade-h: 40px;
+  }
+  #assets .panel {
+    --p-h: 108px;
+  }
+  #assets .card {
+    padding: var(--s-4);
+  }
+  .footer ul {
+    gap: 0;
+  }
+  footer.closing .footer__col ul a,
+  footer.closing .footer__legal a,
+  footer.closing .footer__legal button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  #features {
+    --h: 2;
+  }
+  #features .panel {
+    --p-h: 356px;
+  }
+  #assets {
+    --h: 2;
+  }
+}
+
+/* Diagram panel inside workflows split */
+#workflows .frame--split {
+  --ratio: 68%;
+}
+#workflows .frame--split .dg {
+  width: 100%;
+  height: 100%;
+}

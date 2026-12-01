@@ -4,7 +4,7 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import {
   Search, Wrench, Sparkles, FileText, HardDrive, Maximize, Key, Globe, Share2,
-  Flame, Layers, Radio, Users, Settings, Scissors, ArrowRight, X, Image, Braces, ImageMinus
+  Flame, Layers, Radio, Users, Settings, Scissors, ArrowRight, X, Image, Braces, ImageMinus, Blocks
 } from 'lucide-react';
 import type { ToolItem } from '@/lib/loaders/toolLoader';
 import { TOOL_CATEGORIES } from '@/lib/loaders/toolLoader';
@@ -12,7 +12,7 @@ import { TOOL_CATEGORIES } from '@/lib/loaders/toolLoader';
 // Map string icon names to components
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   Sparkles, FileText, HardDrive, Maximize, Key, Globe, Share2,
-  Flame, Layers, Radio, Users, Settings, Scissors, Wrench, Image, Braces, ImageMinus
+  Flame, Layers, Radio, Users, Settings, Scissors, Wrench, Image, Braces, ImageMinus, Blocks
 };
 
 function ToolIcon({ name, className }: { name: string; className?: string }) {
@@ -35,10 +35,10 @@ const CATEGORY_COLOR: Record<string, { pill: string; icon: string; border: strin
     activePill: 'bg-rose-500 text-white border-rose-500',
   },
   Mocking: {
-    pill: 'bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20',
-    icon: 'text-violet-500',
-    border: 'hover:border-violet-500/50 hover:shadow-violet-500/5',
-    activePill: 'bg-violet-500 text-white border-violet-500',
+    pill: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20',
+    icon: 'text-amber-500',
+    border: 'hover:border-amber-500/50 hover:shadow-amber-500/5',
+    activePill: 'bg-amber-500 text-white border-amber-500',
   },
   Collaboration: {
     pill: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
@@ -55,8 +55,8 @@ function HeroToolCard({ tool }: { tool: ToolItem }) {
   return (
     <Link
       href={href}
-      className={`group relative flex flex-col bg-[var(--bg-panel)] rounded-2xl border border-[var(--border-dev)] p-7 overflow-hidden
-        hover:-translate-y-1 hover:shadow-xl ${colors.border} transition-all duration-300`}
+      className={`group relative flex flex-col bg-[var(--bg-panel)] rounded-lg border border-[var(--border-dev)] p-7 overflow-hidden
+        hover:-translate-y-0.5 hover:shadow-lg ${colors.border} transition-all duration-200`}
     >
       {/* Subtle watermark icon */}
       <div className="absolute top-0 right-0 p-6 opacity-[0.04] group-hover:opacity-[0.07] pointer-events-none transition-opacity duration-300">
@@ -106,8 +106,8 @@ function ToolCard({ tool }: { tool: ToolItem }) {
   return (
     <Link
       href={href}
-      className={`group flex flex-col bg-[var(--bg-panel)] rounded-xl border border-[var(--border-dev)] p-5
-        hover:-translate-y-0.5 hover:shadow-lg ${colors.border} transition-all duration-200`}
+      className={`group flex flex-col bg-[var(--bg-panel)] rounded-lg border border-[var(--border-dev)] p-5
+        hover:-translate-y-0.5 hover:shadow-md ${colors.border} transition-all duration-200`}
     >
       <div className="flex items-start justify-between mb-4 gap-2">
         <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0
@@ -156,7 +156,9 @@ export default function ToolsListView({ items }: { items: ToolItem[] }) {
       const q = search.toLowerCase();
       pool = pool.filter(t =>
         t.name.toLowerCase().includes(q) ||
+        t.slug.toLowerCase().includes(q) ||
         t.description.toLowerCase().includes(q) ||
+        t.heroTagline?.toLowerCase().includes(q) ||
         t.category.toLowerCase().includes(q) ||
         t.badge?.toLowerCase().includes(q)
       );
@@ -171,7 +173,10 @@ export default function ToolsListView({ items }: { items: ToolItem[] }) {
     return heroTools.filter(t => {
       const matchesSearch = !search.trim() ||
         t.name.toLowerCase().includes(q) ||
+        t.slug.toLowerCase().includes(q) ||
         t.description.toLowerCase().includes(q) ||
+        t.heroTagline?.toLowerCase().includes(q) ||
+        t.category.toLowerCase().includes(q) ||
         t.badge?.toLowerCase().includes(q);
       const matchesCategory = activeCategory === 'All' || t.category === activeCategory;
       return matchesSearch && matchesCategory;
@@ -244,6 +249,8 @@ export default function ToolsListView({ items }: { items: ToolItem[] }) {
           return (
             <button
               key={cat}
+              type="button"
+              aria-pressed={isActive}
               onClick={() => setActiveCategory(cat)}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all duration-150 cursor-pointer
                 ${isActive
@@ -271,7 +278,7 @@ export default function ToolsListView({ items }: { items: ToolItem[] }) {
       {showHeroSection && (
         <section className="mb-10">
           <div className="flex items-center gap-2 mb-4">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)]">Featured</span>
+            <h2 className="text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)]">Featured</h2>
             <div className="flex-1 h-px bg-[var(--border-dev)]" />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -287,9 +294,9 @@ export default function ToolsListView({ items }: { items: ToolItem[] }) {
         <section>
           {showHeroSection && (
             <div className="flex items-center gap-2 mb-4">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+              <h2 className="text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
                 All Tools
-              </span>
+              </h2>
               <div className="flex-1 h-px bg-[var(--border-dev)]" />
             </div>
           )}

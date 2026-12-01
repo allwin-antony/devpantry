@@ -230,7 +230,13 @@ export function Example() {
           <span>Back to 238 Icon Libraries</span>
         </Link>
 
-        <div className="flex items-center gap-2 text-[10px] text-[var(--text-muted)]">
+        <div className="flex items-center gap-3 text-[10px] text-[var(--text-muted)]">
+          <Link
+            href="/fonts"
+            className="text-xs font-sans font-medium text-[var(--accent-rose)] hover:underline"
+          >
+            Pair with Font Studio →
+          </Link>
           <span className="px-2 py-0.5 rounded bg-[var(--pill-bg)] border border-[var(--border-dev)] font-mono">
             prefix: {collection.prefix}
           </span>

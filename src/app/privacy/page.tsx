@@ -39,7 +39,7 @@ export default function PrivacyPage() {
             { icon: Cookie, title: 'Usage analytics', text: 'Google Analytics and Cloudflare Web Analytics help us understand visits and tool usage. Tool inputs are not included in our custom events.' },
             { icon: HardDrive, title: 'Browser storage', text: 'The theme, collaboration drafts, and analytics identifiers may be stored in your browser.' },
           ].map(({ icon: Icon, title, text }) => (
-            <div key={title} className="rounded-2xl border border-[var(--border-dev)] bg-[var(--bg-panel)] p-5 shadow-sm">
+            <div key={title} className="rounded-lg border border-[var(--border-dev)] bg-[var(--bg-panel)] p-5 shadow-xs">
               <Icon className="h-5 w-5 text-emerald-500" />
               <h2 className="mt-4 font-semibold text-[var(--text-primary)]">{title}</h2>
               <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">{text}</p>
@@ -47,7 +47,7 @@ export default function PrivacyPage() {
           ))}
         </section>
 
-        <section className="mt-8 rounded-2xl border border-[var(--border-dev)] bg-[var(--bg-panel)] p-6 sm:p-8">
+        <section className="mt-8 rounded-lg border border-[var(--border-dev)] bg-[var(--bg-panel)] p-6 sm:p-8">
           <div className="prose prose-sm max-w-none dark:prose-invert prose-headings:text-[var(--text-primary)] prose-p:text-[var(--text-secondary)] prose-li:text-[var(--text-secondary)]">
             <h2>How DevPantry handles data</h2>
             <h3>What stays in the browser</h3>

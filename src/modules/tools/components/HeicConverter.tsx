@@ -34,9 +34,14 @@ export default function HeicConverter({ slug: _slug }: { slug?: string } = {}) {
     };
   }, []);
 
+  const [errorMsg, setErrorMsg] = useState<string>('');
+
   const handleFiles = (newFiles: FileList | File[]) => {
     const newItems: ConversionItem[] = Array.from(newFiles)
-      .filter((file) => file.name.toLowerCase().endsWith('.heic') || file.name.toLowerCase().endsWith('.heif'))
+      .filter((file) => {
+        const n = file.name.toLowerCase();
+        return n.endsWith('.heic') || n.endsWith('.heif') || file.type === 'image/heic' || file.type === 'image/heif';
+      })
       .map((file) => ({
         id: Math.random().toString(36).substring(2, 9),
         file,
@@ -44,9 +49,10 @@ export default function HeicConverter({ slug: _slug }: { slug?: string } = {}) {
       }));
 
     if (newItems.length > 0) {
+      setErrorMsg('');
       setItems((prev) => [...prev, ...newItems]);
     } else {
-      alert('Please upload .heic or .heif files.');
+      setErrorMsg('Please upload .heic or .heif files.');
     }
   };
 
@@ -208,13 +214,21 @@ export default function HeicConverter({ slug: _slug }: { slug?: string } = {}) {
             type="file"
             multiple
             accept=".heic,.heif"
-            className="hidden"
+            aria-label="Select HEIC or HEIF files"
+            className="sr-only"
             ref={fileInputRef}
             onChange={(e) => {
               if (e.target.files) handleFiles(e.target.files);
+              e.target.value = '';
             }}
           />
         </div>
+
+        {errorMsg && (
+          <p role="alert" className="p-3 rounded-md border border-red-500/30 bg-red-500/10 text-xs font-mono text-red-600 dark:text-red-400">
+            {errorMsg}
+          </p>
+        )}
 
         {items.length > 0 && (
           <div className="bg-[var(--bg-panel)] border border-[var(--border-dev)] rounded-xl overflow-hidden shadow-sm">
@@ -289,8 +303,10 @@ export default function HeicConverter({ slug: _slug }: { slug?: string } = {}) {
                     )}
                     
                     <button
+                      type="button"
                       onClick={() => removeItem(item.id)}
-                      className="p-1.5 text-[var(--text-muted)] hover:text-red-500 rounded-md hover:bg-red-500/10 transition-colors ml-2 shrink-0 border border-[var(--border-dev)] sm:border-transparent"
+                      aria-label={`Remove ${item.file.name}`}
+                      className="p-1.5 text-[var(--text-muted)] hover:text-red-500 rounded-md hover:bg-red-500/10 transition-colors ml-2 shrink-0 border border-[var(--border-dev)] sm:border-transparent cursor-pointer"
                       title="Remove"
                     >
                       <Trash size={16} />

@@ -33,7 +33,7 @@ export default function ImageResizerPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="flex flex-col shrink-0 w-full h-[calc(100vh-3rem)] min-h-[580px]">
+      <div className="flex flex-col shrink-0 w-full min-h-[calc(100vh-6rem)]">
         <h1 className="sr-only">Free Unlimited Image Resizer</h1>
         <Suspense
           fallback={

@@ -23,6 +23,7 @@ export default function CollabPage() {
       <p>Document updates are encrypted with AES-GCM in the browser. A Cloudflare Durable Object relays the encrypted updates over WebSockets and stores them for later synchronization. The password-derived key stays in the client. This implementation uses a server relay, rather than direct WebRTC data channels.</p>
       <h3>Local document storage</h3>
       <p>The editor stores local document state in IndexedDB. Clearing the site’s browser storage removes that local copy. Share room access only with the people you intend to collaborate with.</p>
+      <p>Only need to hand off a file? Use <a href="/tools/transfer">encrypted P2P file transfer</a> to send it directly between browsers.</p>
       <p>Read the <a href="/guides/p2p-webrtc-collaboration">collaboration implementation guide</a> and <a href="/privacy">privacy details</a>, or create example payloads with the <a href="/tools/mock-data">mock data generator</a>.</p>
     </article>
   </div>;

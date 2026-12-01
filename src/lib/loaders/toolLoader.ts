@@ -3,6 +3,7 @@ export interface ToolItem {
   name: string;
   description: string;
   seoTitle?: string;
+  socialImage?: string;
   heroTagline?: string; // Short punchy tagline for hero cards
   category: 'Developer' | 'Media' | 'Mocking' | 'Collaboration';
   icon: string; // lucide icon name
@@ -229,7 +230,9 @@ const toolsData: ToolItem[] = [
   {
     slug: 'transfer',
     name: 'Encrypted P2P File Transfer',
-    description: 'Stream large files directly browser-to-browser via WebRTC DataChannels with 256-bit AES-GCM client-side encryption and zero server storage.',
+    seoTitle: 'P2P File Transfer: Send Large Files Online',
+    description: 'Send large files directly between browsers with end-to-end encryption. Free to use, with no account and no file storage on DevPantry servers.',
+    socialImage: '/og-image.png',
     category: 'Collaboration',
     icon: 'Share2',
     badge: 'P2P',

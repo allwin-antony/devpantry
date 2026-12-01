@@ -90,7 +90,12 @@ export const PdfExamKitClient: React.FC<{ initialTab?: 'img-to-pdf' | 'passport-
     if (e.target.files && e.target.files.length > 0) {
       const newFiles = Array.from(e.target.files);
       const pdfMode = activeTab === 'pdf-merge' || activeTab === 'pdf-compress';
-      const accepted = newFiles.filter(file => pdfMode ? file.type === 'application/pdf' : ['image/jpeg', 'image/png', 'image/webp'].includes(file.type));
+      const allowedTypes = pdfMode
+        ? ['application/pdf']
+        : activeTab === 'img-to-pdf'
+          ? ['image/jpeg', 'image/png']
+          : ['image/jpeg', 'image/png', 'image/webp'];
+      const accepted = newFiles.filter(file => allowedTypes.includes(file.type));
       setError(accepted.length === newFiles.length ? '' : 'Some files were not a supported format. Choose PDFs or supported images for the selected tool.');
       setSelectedFiles(prev => activeTab === 'passport-photo' || activeTab === 'pdf-compress' ? accepted.slice(0, 1) : [...prev, ...accepted]);
       updateOutputUrl(null);
@@ -106,6 +111,18 @@ export const PdfExamKitClient: React.FC<{ initialTab?: 'img-to-pdf' | 'passport-
 
   const removeFile = (index: number) => {
     setSelectedFiles(prev => prev.filter((_, i) => i !== index));
+    updateOutputUrl(null);
+  };
+
+  const moveFile = (index: number, delta: -1 | 1) => {
+    setSelectedFiles(prev => {
+      const nextIndex = index + delta;
+      if (nextIndex < 0 || nextIndex >= prev.length) return prev;
+      const copy = [...prev];
+      const [moved] = copy.splice(index, 1);
+      copy.splice(nextIndex, 0, moved);
+      return copy;
+    });
     updateOutputUrl(null);
   };
 
@@ -389,28 +406,40 @@ export const PdfExamKitClient: React.FC<{ initialTab?: 'img-to-pdf' | 'passport-
       </div>
 
       {/* Tabs */}
-      <div className="flex w-full max-w-full border-b border-[var(--border-dev)] gap-4 overflow-x-auto pb-1 scrollbar-hide">
-        <button 
+      <div role="tablist" aria-label="PDF and document tools" className="flex w-full max-w-full border-b border-[var(--border-dev)] gap-4 overflow-x-auto pb-1 scrollbar-hide">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'img-to-pdf'}
           onClick={() => handleTabClick('img-to-pdf')}
-          className={`pb-3 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors ${activeTab === 'img-to-pdf' ? 'border-rose-500 text-rose-500' : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
+          className={`pb-3 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors cursor-pointer ${activeTab === 'img-to-pdf' ? 'border-rose-500 text-rose-500' : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
         >
           <div className="flex items-center gap-2"><ImageIcon className="w-4 h-4" /> Image to PDF</div>
         </button>
-        <button 
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'pdf-merge'}
           onClick={() => handleTabClick('pdf-merge')}
-          className={`pb-3 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors ${activeTab === 'pdf-merge' ? 'border-rose-500 text-rose-500' : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
+          className={`pb-3 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors cursor-pointer ${activeTab === 'pdf-merge' ? 'border-rose-500 text-rose-500' : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
         >
           <div className="flex items-center gap-2"><FileText className="w-4 h-4" /> Merge PDF</div>
         </button>
-        <button 
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'passport-photo'}
           onClick={() => handleTabClick('passport-photo')}
-          className={`pb-3 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors ${activeTab === 'passport-photo' ? 'border-rose-500 text-rose-500' : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
+          className={`pb-3 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors cursor-pointer ${activeTab === 'passport-photo' ? 'border-rose-500 text-rose-500' : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
         >
           <div className="flex items-center gap-2"><Scissors className="w-4 h-4" /> Passport Photo</div>
         </button>
-        <button 
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'pdf-compress'}
           onClick={() => handleTabClick('pdf-compress')}
-          className={`pb-3 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors ${activeTab === 'pdf-compress' ? 'border-rose-500 text-rose-500' : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
+          className={`pb-3 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors cursor-pointer ${activeTab === 'pdf-compress' ? 'border-rose-500 text-rose-500' : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
         >
           <div className="flex items-center gap-2"><Settings className="w-4 h-4" /> Compress PDF</div>
         </button>
@@ -418,30 +447,39 @@ export const PdfExamKitClient: React.FC<{ initialTab?: 'img-to-pdf' | 'passport-
 
       {/* File Uploader */}
       {error && <p role="alert" className="p-3 bg-red-500/10 text-red-600 dark:text-red-400 rounded-lg text-sm">{error}</p>}
-      <div className="bg-[var(--bg-panel)] rounded-xl border border-[var(--border-dev)] p-6">
+      <div
+        className="bg-[var(--bg-panel)] rounded-xl border border-[var(--border-dev)] p-6"
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={(e) => {
+          e.preventDefault();
+          if (e.dataTransfer.files?.length) {
+            handleFileChange({ target: { files: e.dataTransfer.files } } as React.ChangeEvent<HTMLInputElement>);
+          }
+        }}
+      >
         <div className="mb-6">
-          <label className="block text-sm font-semibold text-[var(--text-primary)] mb-3">
-            {activeTab === 'img-to-pdf' ? 'Select Images (Multiple allowed)' : 'Select Files'}
+          <label htmlFor="file-upload-input" className="block text-sm font-semibold text-[var(--text-primary)] mb-3">
+            {activeTab === 'img-to-pdf' ? 'Select or drop images (Multiple allowed)' : 'Select or drop files'}
           </label>
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
-            <input
-              type="file"
-              ref={fileInputRef}
-              multiple={activeTab === 'img-to-pdf' || activeTab === 'pdf-merge'}
-              disabled={isProcessing}
-              accept={activeTab === 'img-to-pdf' ? 'image/jpeg,image/png' : activeTab === 'pdf-merge' || activeTab === 'pdf-compress' ? 'application/pdf' : 'image/jpeg,image/png,image/webp'}
-              onChange={handleFileChange}
-              className="hidden"
-              id="file-upload-input"
-            />
             <label
               htmlFor="file-upload-input"
-              className="w-full sm:w-auto text-center px-4 py-2.5 bg-[var(--pill-bg)] hover:bg-[var(--pill-bg-hover)] text-[var(--text-primary)] border border-[var(--border-dev)] rounded-lg text-sm font-semibold cursor-pointer transition-colors"
+              className="relative w-full sm:w-auto text-center px-4 py-2.5 bg-[var(--pill-bg)] hover:bg-[var(--pill-bg-hover)] text-[var(--text-primary)] border border-[var(--border-dev)] rounded-lg text-sm font-semibold cursor-pointer transition-colors focus-within:ring-2 focus-within:ring-[var(--border-focus)]"
             >
+              <input
+                type="file"
+                ref={fileInputRef}
+                multiple={activeTab === 'img-to-pdf' || activeTab === 'pdf-merge'}
+                disabled={isProcessing}
+                accept={activeTab === 'img-to-pdf' ? 'image/jpeg,image/png' : activeTab === 'pdf-merge' || activeTab === 'pdf-compress' ? 'application/pdf' : 'image/jpeg,image/png,image/webp'}
+                onChange={handleFileChange}
+                className="sr-only"
+                id="file-upload-input"
+              />
               + Add File(s)
             </label>
             {selectedFiles.length > 0 && (
-              <button onClick={clearFiles} className="w-full sm:w-auto justify-center p-2 text-[var(--text-secondary)] hover:text-red-500 transition-colors flex items-center gap-1.5 text-sm font-medium border border-[var(--border-dev)] sm:border-transparent rounded-lg sm:rounded-none bg-[var(--bg-body)] sm:bg-transparent">
+              <button type="button" onClick={clearFiles} className="w-full sm:w-auto justify-center p-2 text-[var(--text-secondary)] hover:text-red-500 transition-colors flex items-center gap-1.5 text-sm font-medium border border-[var(--border-dev)] sm:border-transparent rounded-lg sm:rounded-none bg-[var(--bg-body)] sm:bg-transparent cursor-pointer">
                 <Trash2 className="w-4 h-4" /> Clear All
               </button>
             )}
@@ -449,10 +487,16 @@ export const PdfExamKitClient: React.FC<{ initialTab?: 'img-to-pdf' | 'passport-
           {selectedFiles.length > 0 && (
             <div className="mt-4 flex flex-wrap gap-2">
               {selectedFiles.map((f, i) => (
-                <div key={i} className="flex items-center gap-2 text-xs px-2 py-1.5 bg-[var(--pill-bg)] border border-[var(--border-dev)] rounded-md max-w-full">
+                <div key={`${f.name}-${i}`} className="flex items-center gap-1.5 text-xs px-2.5 py-1.5 bg-[var(--pill-bg)] border border-[var(--border-dev)] rounded-md max-w-full">
                   <span className="truncate flex-1 min-w-0 font-mono" title={f.name}>{f.name}</span>
                   <span className="text-[var(--text-secondary)] shrink-0">({(f.size / 1024).toFixed(1)} KB)</span>
-                  <button onClick={() => removeFile(i)} className="text-[var(--text-secondary)] hover:text-red-500 transition-colors ml-1 shrink-0" title="Remove file">
+                  {(activeTab === 'img-to-pdf' || activeTab === 'pdf-merge') && selectedFiles.length > 1 && (
+                    <>
+                      <button type="button" onClick={() => moveFile(i, -1)} disabled={i === 0} aria-label={`Move ${f.name} up`} className="px-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] disabled:opacity-30 cursor-pointer">↑</button>
+                      <button type="button" onClick={() => moveFile(i, 1)} disabled={i === selectedFiles.length - 1} aria-label={`Move ${f.name} down`} className="px-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] disabled:opacity-30 cursor-pointer">↓</button>
+                    </>
+                  )}
+                  <button type="button" onClick={() => removeFile(i)} aria-label={`Remove ${f.name}`} className="text-[var(--text-secondary)] hover:text-red-500 transition-colors ml-1 shrink-0 cursor-pointer" title="Remove file">
                     <X className="w-3.5 h-3.5" />
                   </button>
                 </div>

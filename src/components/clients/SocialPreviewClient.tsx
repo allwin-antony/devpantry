@@ -215,7 +215,7 @@ function SlackCard({ data }: { data: OgMeta }) {
         {favicon && <img src={favicon} alt="" className="w-4 h-4 rounded" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />}
         <span className="text-[13px] font-bold text-[var(--text-primary)]">{siteName}</span>
       </div>
-      <div className="text-[14px] font-bold text-[#1264A3] hover:underline cursor-pointer line-clamp-1">{truncate(title, 80)}</div>
+      <div className="text-[14px] font-bold text-sky-700 dark:text-sky-400 line-clamp-1">{truncate(title, 80)}</div>
       {description && (
         <div className="text-[13px] text-[var(--text-secondary)] line-clamp-2 mt-0.5">{truncate(description, 200)}</div>
       )}
@@ -429,12 +429,12 @@ export function SocialPreviewClient({ initialPlatform, children }: SocialPreview
               <Globe className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[var(--text-muted)]" />
               <input
                 type="text"
+                aria-label="Public URL to inspect Open Graph tags"
                 value={urlInput}
                 onChange={(e) => setUrlInput(e.target.value)}
                 placeholder="https://example.com — paste any public URL"
                 className="dev-input w-full h-9 pl-9 pr-3 rounded-lg text-xs"
                 spellCheck={false}
-                autoFocus
               />
             </div>
             <button

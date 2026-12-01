@@ -114,7 +114,7 @@ export function FontsClient() {
 
   // Dynamically load stylesheets for newly visible cards in batches
   useEffect(() => {
-    visibleFonts.slice(0, 32).forEach(f => {
+    visibleFonts.forEach(f => {
       const url = getFontStylesheetUrls(f)[0];
       if (!url) return;
       if (!document.querySelector(`link[data-font-slug="${f.slug}"]`)) {
@@ -172,6 +172,7 @@ export function FontsClient() {
               <span className="text-[10px] text-[var(--text-muted)]">SIZE:</span>
               <input
                 type="range"
+                aria-label="Preview font size"
                 min="14"
                 max="72"
                 value={fontSize}
@@ -187,6 +188,8 @@ export function FontsClient() {
               {activeFont.weights.map(w => (
                 <button
                   key={w}
+                  type="button"
+                  aria-pressed={effectiveFontWeight === w}
                   onClick={() => setFontWeight(w)}
                   className={`px-1.5 py-0.5 rounded text-[10px] transition-colors cursor-pointer ${
                     effectiveFontWeight === w
@@ -204,6 +207,7 @@ export function FontsClient() {
               <span className="text-[10px] text-[var(--text-muted)]">TRACKING:</span>
               <input
                 type="range"
+                aria-label="Preview letter spacing"
                 min="-2"
                 max="8"
                 value={letterSpacing}
@@ -218,6 +222,8 @@ export function FontsClient() {
               {(['none', 'uppercase', 'lowercase'] as const).map(t => (
                 <button
                   key={t}
+                  type="button"
+                  aria-pressed={textTransform === t}
                   onClick={() => setTextTransform(t)}
                   className={`px-1.5 py-0.5 rounded uppercase transition-colors cursor-pointer ${
                     textTransform === t
@@ -304,6 +310,8 @@ export function FontsClient() {
           {categories.map(cat => (
             <button
               key={cat}
+              type="button"
+              aria-pressed={selectedCategory === cat}
               onClick={() => setSelectedCategory(cat)}
               className={`px-2 py-0.5 rounded text-[11px] transition-colors cursor-pointer ${
                 selectedCategory === cat
@@ -319,6 +327,7 @@ export function FontsClient() {
         {/* License Filter & Total Counter */}
         <div className="flex items-center gap-3 text-xs">
           <select
+            aria-label="Filter by font license"
             value={selectedLicense}
             onChange={e => setSelectedLicense(e.target.value)}
             className="dev-input px-2 py-1 rounded text-xs bg-[var(--bg-sidebar)]"
@@ -328,7 +337,7 @@ export function FontsClient() {
             <option value="ITF">ITF Free Font License</option>
           </select>
 
-          <span className="text-[11px] text-[var(--text-muted)] font-mono">
+          <span className="text-[11px] text-[var(--text-muted)] font-mono" aria-live="polite">
             Showing <strong>{filteredFonts.length.toLocaleString()}</strong> fonts
           </span>
         </div>
@@ -342,7 +351,16 @@ export function FontsClient() {
             return (
               <div
                 key={font.slug}
+                role="button"
+                tabIndex={0}
+                aria-pressed={isSelected}
                 onClick={() => setActiveFont(font)}
+                onKeyDown={e => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setActiveFont(font);
+                  }
+                }}
                 className={`bg-[var(--bg-panel)] border rounded-lg p-3.5 flex flex-col justify-between gap-3 cursor-pointer transition-all hover:shadow-md group ${
                   isSelected 
                     ? 'border-rose-500 ring-1 ring-rose-500 shadow-sm' 

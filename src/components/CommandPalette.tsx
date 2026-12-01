@@ -2,20 +2,23 @@
 
 import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import { useRouter } from 'next/navigation';
-import { Box, Braces, FileText, Flame, Globe, HardDrive, Image, ImageMinus, Key, Layers, Maximize2, Radio, Scissors, Search, Settings, Share2, Sparkles, Type, Users, Wrench, X, Blocks } from 'lucide-react';
+import { Box, Braces, FileText, Flame, Globe, HardDrive, Image, ImageMinus, Key, Layers, Maximize2, Radio, Scissors, Search, Settings, Share2, Sparkles, Type, Users, Wrench, X, Blocks, BookOpen } from 'lucide-react';
 import { getAllToolsForDisplay } from '@/lib/loaders/toolLoader';
 
-const icons: Record<string, ComponentType<{ className?: string }>> = { Box, Braces, FileText, Flame, Globe, HardDrive, Image, ImageMinus, Key, Layers, Maximize: Maximize2, Radio, Scissors, Settings, Share2, Sparkles, Type, Users, Wrench, Blocks };
+const icons: Record<string, ComponentType<{ className?: string }>> = { Box, Braces, FileText, Flame, Globe, HardDrive, Image, ImageMinus, Key, Layers, Maximize: Maximize2, Radio, Scissors, Settings, Share2, Sparkles, Type, Users, Wrench, Blocks, BookOpen };
 const items = [
   ...[...getAllToolsForDisplay()].sort((a, b) => Number(!!b.featured) - Number(!!a.featured)).map(tool => ({
-    id: tool.slug, title: tool.name, description: tool.description, category: tool.category, href: `/tools/${tool.slug}`, icon: icons[tool.icon] || Wrench,
+    id: tool.slug, title: tool.name, description: tool.heroTagline || tool.description, extra: `${tool.slug} ${tool.seoTitle || ''}`, category: tool.category, href: `/tools/${tool.slug}`, icon: icons[tool.icon] || Wrench,
   })),
-  { id: 'all-tools', title: 'All developer tools', description: 'Browse and filter every tool and workflow.', category: 'Tools', href: '/tools', icon: Wrench },
-  { id: 'fonts', title: 'Free fonts studio', description: 'Preview fonts, compare weights, and copy CSS.', category: 'Design', href: '/fonts', icon: Type },
-  { id: 'icons', title: 'SVG icons studio', description: 'Find icons and copy SVG or framework code.', category: 'Design', href: '/icons', icon: Box },
-  ...['Inter', 'JetBrains Mono', 'Fira Code', 'Satoshi', 'Clash Display', 'Outfit'].map(name => ({ id: `font-${name}`, title: name, description: 'Open the live font preview and installation guide.', category: 'Fonts', href: `/fonts/${name.toLowerCase().replaceAll(' ', '-')}`, icon: Type })),
-  ...[{ slug: 'lucide', name: 'Lucide' }, { slug: 'tabler', name: 'Tabler' }, { slug: 'heroicons', name: 'Heroicons' }, { slug: 'ph', name: 'Phosphor' }].map(icon => ({ id: `icon-${icon.slug}`, title: `${icon.name} icons`, description: 'Search and customize this icon collection.', category: 'Icons', href: `/icons/${icon.slug}`, icon: Box })),
-  ...[{ slug: 'stripe-billing', name: 'Stripe billing' }, { slug: 'supabase-auth', name: 'Supabase auth' }, { slug: 'google-sso', name: 'Google SSO' }, { slug: 'github-oauth', name: 'GitHub OAuth' }].map(api => ({ id: `api-${api.slug}`, title: `${api.name} fixtures`, description: 'Inspect an API response template for testing.', category: 'API fixtures', href: `/tools/api-templates?template=${api.slug}`, icon: Radio })),
+  { id: 'all-tools', title: 'All developer tools', description: 'Browse and filter every tool and workflow.', extra: '', category: 'Tools', href: '/tools', icon: Wrench },
+  { id: 'guides', title: 'Engineering guides', description: 'Architecture and implementation guides for local tools.', extra: 'docs', category: 'Guides', href: '/guides', icon: BookOpen },
+  { id: 'fonts', title: 'Free fonts studio', description: 'Preview 2,180+ fonts, compare weights, and copy CSS.', extra: 'typography', category: 'Design', href: '/fonts', icon: Type },
+  { id: 'fonts-catalog', title: 'All font families catalog', description: 'Browse the complete paginated font directory.', extra: '', category: 'Design', href: '/fonts/catalog/1', icon: Type },
+  { id: 'icons', title: 'SVG icons studio', description: 'Find 353,000+ icons and copy SVG or framework code.', extra: 'svg', category: 'Design', href: '/icons', icon: Box },
+  { id: 'icons-catalog', title: 'All icon libraries catalog', description: 'Browse the complete paginated icon library directory.', extra: '', category: 'Design', href: '/icons/catalog/1', icon: Box },
+  ...['Inter', 'JetBrains Mono', 'Fira Code', 'Satoshi', 'Clash Display', 'Outfit'].map(name => ({ id: `font-${name}`, title: name, description: 'Open the live font preview and installation guide.', extra: '', category: 'Fonts', href: `/fonts/${name.toLowerCase().replaceAll(' ', '-')}`, icon: Type })),
+  ...[{ slug: 'lucide', name: 'Lucide' }, { slug: 'tabler', name: 'Tabler' }, { slug: 'heroicons', name: 'Heroicons' }, { slug: 'ph', name: 'Phosphor' }].map(icon => ({ id: `icon-${icon.slug}`, title: `${icon.name} icons`, description: 'Search and customize this icon collection.', extra: '', category: 'Icons', href: `/icons/${icon.slug}`, icon: Box })),
+  ...[{ slug: 'stripe-billing', name: 'Stripe billing' }, { slug: 'supabase-auth', name: 'Supabase auth' }, { slug: 'google-sso', name: 'Google SSO' }, { slug: 'github-oauth', name: 'GitHub OAuth' }].map(api => ({ id: `api-${api.slug}`, title: `${api.name} fixtures`, description: 'Inspect an API response template for testing.', extra: '', category: 'API fixtures', href: `/tools/api-templates?template=${api.slug}`, icon: Radio })),
 ];
 
 function CommandPaletteModal({ onClose }: { onClose: () => void }) {
@@ -29,7 +32,7 @@ function CommandPaletteModal({ onClose }: { onClose: () => void }) {
     const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
     const titleScore = (title: string) => words.filter(word => title.toLowerCase().includes(word)).length;
     return items
-      .filter(item => words.every(word => `${item.title} ${item.description} ${item.category} ${item.href}`.toLowerCase().includes(word)))
+      .filter(item => words.every(word => `${item.title} ${item.description} ${item.extra} ${item.category} ${item.href}`.toLowerCase().includes(word)))
       .sort((a, b) => titleScore(b.title) - titleScore(a.title));
   }, [query]);
 
@@ -59,12 +62,12 @@ function CommandPaletteModal({ onClose }: { onClose: () => void }) {
             }
             if (event.key === 'Enter' && filtered[selected]) { event.preventDefault(); open(filtered[selected].href); }
           }} placeholder="Search JWT, JSON, fonts, PDF…" className="min-w-0 w-full bg-transparent outline-none text-base" />
-          <button onClick={onClose} aria-label="Close search" className="p-3 shrink-0 rounded-lg hover:bg-[var(--pill-bg)]"><X className="w-5 h-5" /></button>
+          <button type="button" onClick={onClose} aria-label="Close search" className="p-3 shrink-0 rounded-lg hover:bg-[var(--pill-bg)] cursor-pointer"><X className="w-5 h-5" /></button>
         </div>
         <div ref={results} id="command-results" role="listbox" aria-label="Search results" className="overflow-y-auto p-2 min-h-0">
           {filtered.map((item, index) => {
             const Icon = item.icon;
-            return <button key={item.id} id={`command-result-${index}`} role="option" aria-selected={index === selected} onMouseEnter={() => setSelected(index)} onClick={() => open(item.href)} className={`flex items-start text-left gap-3 w-full rounded-lg p-3 ${index === selected ? 'bg-blue-500/10' : 'hover:bg-[var(--pill-bg)]'}`}><Icon className="w-5 h-5 mt-1 text-[var(--accent-blue)] shrink-0" /><span className="min-w-0"><span className="block font-semibold text-sm">{item.title} <span className="font-normal text-xs text-[var(--text-muted)]">· {item.category}</span></span><span className="block text-xs text-[var(--text-secondary)] mt-1">{item.description}</span></span></button>;
+            return <button key={item.id} type="button" tabIndex={-1} id={`command-result-${index}`} role="option" aria-selected={index === selected} onMouseEnter={() => setSelected(index)} onClick={() => open(item.href)} className={`flex items-start text-left gap-3 w-full rounded-lg p-3 cursor-pointer ${index === selected ? 'bg-[var(--accent-rose)]/12' : 'hover:bg-[var(--pill-bg)]'}`}><Icon className="w-5 h-5 mt-1 text-[var(--accent-rose)] shrink-0" /><span className="min-w-0"><span className="block font-semibold text-sm">{item.title} <span className="font-normal text-xs text-[var(--text-muted)]">· {item.category}</span></span><span className="block text-xs text-[var(--text-secondary)] mt-1">{item.description}</span></span></button>;
           })}
           {!filtered.length && <p className="p-6 text-center text-sm text-[var(--text-secondary)]">No matches. Try a task such as “convert JSON” or “compress image”.</p>}
         </div>
