@@ -29,20 +29,19 @@ export default function HomePage() {
         href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap"
         precedence="default"
       />
-      <link rel="stylesheet" href="/assets/system.css" precedence="default" />
-      <link rel="stylesheet" href="/assets/ui/cards.css" precedence="default" />
-      <link rel="stylesheet" href="/assets/motion/motion.css" precedence="default" />
-      <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" precedence="default" />
-      <link rel="stylesheet" href="/assets/layout/layout.css" precedence="default" />
-      <link rel="stylesheet" href="/assets/icons/icon.css" precedence="default" />
-      <link rel="stylesheet" href="/assets/ui/base.css" precedence="default" />
-      <link rel="stylesheet" href="/assets/ui/window/fragment.css" precedence="default" />
-      <link rel="stylesheet" href="/assets/ui/code/fragment.css" precedence="default" />
-      <link rel="stylesheet" href="/assets/ui/diff-review/fragment.css" precedence="default" />
-      <link rel="stylesheet" href="/assets/ui/terminal-run/fragment.css" precedence="default" />
-      <link rel="stylesheet" href="/assets/ui/files/fragment.css" precedence="default" />
-      <link rel="stylesheet" href="/assets/diagrams/diagram.css" precedence="default" />
-      <link rel="stylesheet" href="/assets/moments/iris-opens/moment.css" precedence="default" />
+      <link rel="stylesheet" href="/assets/system.css" data-home-taste="1" />
+      <link rel="stylesheet" href="/assets/ui/cards.css" data-home-taste="1" />
+      <link rel="stylesheet" href="/assets/motion/motion.css" data-home-taste="1" />
+      <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" data-home-taste="1" />
+      <link rel="stylesheet" href="/assets/layout/layout.css" data-home-taste="1" />
+      <link rel="stylesheet" href="/assets/icons/icon.css" data-home-taste="1" />
+      <link rel="stylesheet" href="/assets/ui/base.css" data-home-taste="1" />
+      <link rel="stylesheet" href="/assets/ui/window/fragment.css" data-home-taste="1" />
+      <link rel="stylesheet" href="/assets/ui/code/fragment.css" data-home-taste="1" />
+      <link rel="stylesheet" href="/assets/ui/diff-review/fragment.css" data-home-taste="1" />
+      <link rel="stylesheet" href="/assets/ui/terminal-run/fragment.css" data-home-taste="1" />
+      <link rel="stylesheet" href="/assets/ui/files/fragment.css" data-home-taste="1" />
+      <link rel="stylesheet" href="/assets/diagrams/diagram.css" data-home-taste="1" />
 
       <HomeClient />
     </>

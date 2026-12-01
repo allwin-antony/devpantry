@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { Header } from './Header';
 import { Footer } from './Footer';
@@ -8,6 +8,11 @@ import { Footer } from './Footer';
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isHome = pathname === '/' || pathname === '/index.html';
+
+  useEffect(() => {
+    if (isHome) return;
+    document.querySelectorAll('link[data-home-taste="1"]').forEach((el) => el.remove());
+  }, [isHome]);
 
   if (isHome) {
     return <>{children}</>;

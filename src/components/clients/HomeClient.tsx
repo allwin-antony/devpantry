@@ -637,7 +637,7 @@ export function HomeClient() {
         </section>
 
         {/* 6. FAQ */}
-        <section className="section bg-band" id="faq">
+        <section className="section bg-band bg-bleed" id="faq">
           <div className="wrap grid">
             <div className="span-5">
               <h2>Questions about privacy and browser limits</h2>
