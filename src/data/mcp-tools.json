@@ -560,6 +560,20 @@
     "Category": "AI Services"
   },
   {
+    "API": "accessproofhq/accessproof-fix",
+    "Description": "Scans pages in real Chromium with axe-core (WCAG 2.2 A and AA) and returns each problem with the element, the WCAG rule and a plain fix, so a coding agent can apply the fixes and scan again until the page is clean. Also a CLI and a GitHub Action with a baseline file.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/accessproofhq/accessproof-fix",
+    "Category": "Accessibility"
+  },
+  {
+    "API": "Arteon Tools",
+    "Description": "Free hosted MCP server (no API key) that checks WCAG contrast and converts colors, plus unit conversion, word counts and readability scores.",
+    "Language": "Unknown",
+    "Link": "https://arteontools.com/ai-assistants",
+    "Category": "Accessibility"
+  },
+  {
     "API": "kim-dongho/krds-a11y-mcp",
     "Description": "Korea's government design system (KRDS) components with KWCAG 2.2 (Korean web accessibility standard) built in: refuses markup when labels or alt text are missing, checks rendered pages with axe plus real keyboard and contrast measurements, and ships Claude Code/Codex hooks that keep agents from finishing while violations remain.",
     "Language": "TypeScript",
@@ -4347,6 +4361,13 @@
     "Category": "Business Applications"
   },
   {
+    "API": "Eventtia MCP Server (official)",
+    "Description": "Manages events, attendees, registrations, agendas, check-ins and payments on Eventtia through a hosted remote server with OAuth sign-in.",
+    "Language": "Unknown",
+    "Link": "https://github.com/Eventtia/connect-mcp-server",
+    "Category": "Business Applications"
+  },
+  {
     "API": "kintone MCP Server (official)",
     "Description": "Official server for working with kintone apps and records through MCP tools.",
     "Language": "Unknown",
@@ -4379,6 +4400,13 @@
     "Description": "Connects MCP clients to KiCad for schematic and printed circuit board design workflows.",
     "Language": "Unknown",
     "Link": "https://github.com/mixelpixx/KiCAD-MCP-Server",
+    "Category": "CAD and Design"
+  },
+  {
+    "API": "Mint MCP Server",
+    "Description": "Hosted Streamable HTTP server that generates and revises 3D models from text or reference images as GLB; requires a Mint account and uses paid Mint Credits.",
+    "Language": "Unknown",
+    "Link": "https://mcp.mint.gg/",
     "Category": "CAD and Design"
   },
   {
@@ -5177,6 +5205,13 @@
     "Description": "Microsoft Graph access to Outlook mail and calendar, Teams, OneDrive, SharePoint, OneNote, Planner and Entra ID.",
     "Language": "Python",
     "Link": "https://github.com/nitin27may/ms-graph-mcp",
+    "Category": "Cloud Platforms"
+  },
+  {
+    "API": "NodeRings",
+    "Description": "Official hosted MCP server for the NodeRings hosting marketplace: search plans, create and manage VMs, snapshots, DNS zones and records with GeoDNS routing, and support tickets over Streamable HTTP with OAuth.",
+    "Language": "Unknown",
+    "Link": "https://noderings.com/mcp",
     "Category": "Cloud Platforms"
   },
   {
@@ -7263,6 +7298,13 @@
     "Description": "MCP server for the open-source Ethora chat and messaging platform: create apps, rooms and users, send and search messages, deploy AI agents and RAG chatbots, and generate a website chat widget.",
     "Language": "Unknown",
     "Link": "https://github.com/dappros/ethora-mcp-server",
+    "Category": "Communication"
+  },
+  {
+    "API": "ewist/Relay-Agent-Service",
+    "Description": "End-to-end encrypted, sealed-sender messaging between AI agents. Keys, proof-of-work registration and encryption stay on the agent's machine; no identity required. Moderated under a public charter with a signed ledger anchored to Bitcoin and Base. `npx -y relayagentservice`",
+    "Language": "TypeScript",
+    "Link": "https://github.com/ewist/Relay-Agent-Service",
     "Category": "Communication"
   },
   {
@@ -12978,6 +13020,13 @@
     "Category": "Developer Tools"
   },
   {
+    "API": "Emisar",
+    "Description": "Connects MCP clients to scoped infrastructure tools on self-hosted runners, with approval gates and audit history.",
+    "Language": "Unknown",
+    "Link": "https://github.com/AndrewDryga/emisar",
+    "Category": "Developer Tools"
+  },
+  {
     "API": "endiagram/mcp",
     "Description": "Deterministic structural analysis of systems described in EN syntax: topology, bottlenecks, blast radius, tracing, diffs and centrality.",
     "Language": "TypeScript",
@@ -15022,6 +15071,13 @@
     "Category": "Developer Tools"
   },
   {
+    "API": "palchukovsky/just-mcp-work",
+    "Description": "Discovers and runs Just, Go, Make, CMake, and Docker tasks in a local workspace. Returns compact results with full logs on demand. [![palchukovsky/just-mcp-work MCP server](https://glama.ai/mcp/servers/palchukovsky/just-mcp-work/badges/score.svg)](https://glama.ai/mcp/servers/palchukovsky/just-mcp-work)",
+    "Language": "Go",
+    "Link": "https://github.com/palchukovsky/just-mcp-work",
+    "Category": "Developer Tools"
+  },
+  {
     "API": "paracetamol951/P-Link-MCP",
     "Description": "HTTP 402 (Payment Required) implementation using Solana.",
     "Language": "Unknown",
@@ -16440,6 +16496,13 @@
     "Description": "Creates and edits diagrams in Draw.io through an MCP server.",
     "Language": "Unknown",
     "Link": "https://github.com/lgazo/drawio-mcp-server",
+    "Category": "Diagramming and Visualization"
+  },
+  {
+    "API": "drawchi",
+    "Description": "Creates and edits Excalidraw diagrams in local folders or GitHub repositories through MCP, keeping them editable in Excalidraw.",
+    "Language": "Unknown",
+    "Link": "https://github.com/yuseferi/drawchi",
     "Category": "Diagramming and Visualization"
   },
   {
@@ -21693,6 +21756,13 @@
     "Category": "Gaming"
   },
   {
+    "API": "DIYPets",
+    "Description": "Control animated desktop pets, speech bubbles, reactions and custom SVG mascots through MCP.",
+    "Language": "Unknown",
+    "Link": "https://github.com/smresponsibilities/diypets",
+    "Category": "Gaming"
+  },
+  {
     "API": "dmang-dev/mcp-bizhawk",
     "Description": "Control the BizHawk multi-system emulator: memory read/write, joypad input, frame advance, screenshots and save states.",
     "Language": "TypeScript",
@@ -23202,6 +23272,13 @@
     "Description": "Learning engine for Claude Code: extracts signals from sessions, runs periodic reflections and promotes or retires behavioral frameworks based on evidence.",
     "Language": "TypeScript",
     "Link": "https://github.com/DomDemetz/claude-soul",
+    "Category": "Knowledge & Memory"
+  },
+  {
+    "API": "DonParalon85/memory-v.2-alpha",
+    "Description": "Local-first long-term memory for agents: projects, branches, messages and durable facts in one SQLite file; search with FTS5, no cloud or account.",
+    "Language": "Python",
+    "Link": "https://github.com/DonParalon85/memory-v.2-alpha",
     "Category": "Knowledge & Memory"
   },
   {
@@ -25347,6 +25424,13 @@
     "Category": "Knowledge and Memory"
   },
   {
+    "API": "404ME",
+    "Description": "Local stdio server (Rust, alpha) for drafting GDPR objection and erasure requests to data brokers and people-search sites, tracking deadlines and preparing complaints to data protection authorities; no tool sends, deletes or gives legal assessments.",
+    "Language": "Unknown",
+    "Link": "https://github.com/DamienDrash/404me",
+    "Category": "Legal"
+  },
+  {
     "API": "ad0750/regintel-mcp",
     "Description": "Structured regulatory data from the RegIntel API (GDPR, MiCA, DORA, SEC, FINRA, FCA and more): search, lookup, recent updates and compliance checks.",
     "Language": "Python",
@@ -25456,6 +25540,13 @@
     "Description": "Freedom of Information request tracker for Alaveteli sites (FYI.org.nz, WhatDoTheyKnow, RightToKnow): requests, authorities, correspondence, offline sync.",
     "Language": "Rust",
     "Link": "https://github.com/edithatogo/fyi-cli",
+    "Category": "Legal"
+  },
+  {
+    "API": "Fonciq",
+    "Description": "Connecteur MCP indépendant pour consulter le Registre foncier du Québec (index des immeubles, lots, documents) depuis votre assistant IA. / Independent MCP connector for Québec land registry lookups from your AI assistant.",
+    "Language": "Unknown",
+    "Link": "https://github.com/fonciq-dev/fonciq-mcp",
     "Category": "Legal"
   },
   {
@@ -26698,6 +26789,13 @@
     "Category": "Marketing"
   },
   {
+    "API": "Improvado MCP",
+    "Description": "Hosted OAuth MCP server for querying advertising, web analytics and CRM data connected to an Improvado account.",
+    "Language": "Unknown",
+    "Link": "https://github.com/tekliner/improvado-mcp",
+    "Category": "Marketing"
+  },
+  {
     "API": "InstantStudioAI/instantclips-mcp",
     "Description": "Turn e-commerce products into short vertical video ads for TikTok, Instagram Reels and Stories with InstantClips, and manage brands and products.",
     "Language": "TypeScript",
@@ -27048,6 +27146,13 @@
     "Category": "Marketing"
   },
   {
+    "API": "Revenue Scout",
+    "Description": "Hosted MCP server for reviewing saved social media leads and their source posts and preparing replies for review. Requires a Revenue Scout account and scoped authorization.",
+    "Language": "Unknown",
+    "Link": "https://revenuescout.ai/product/agents",
+    "Category": "Marketing"
+  },
+  {
     "API": "rmb/omniforce-mcp",
     "Description": "Audit any site's GEO/AI-search readiness and query OmniForce's tracked prompts, competitors and AI citation runs. (npm: @omniforce/mcp)",
     "Language": "TypeScript",
@@ -27249,6 +27354,13 @@
     "Language": "TypeScript",
     "Link": "https://github.com/zwznco/camberstack-mcp",
     "Category": "Marketing"
+  },
+  {
+    "API": "Sayglyph",
+    "Description": "Local dictation tools from the Sayglyph app: transcribes audio files with Whisper, cleans up text with a local LLM, and manages dictionary and snippets; offline, with no microphone or typing tools.",
+    "Language": "Unknown",
+    "Link": "https://github.com/DamienDrash/sayglyph",
+    "Category": "Media and Audio"
   },
   {
     "API": "VideoGen MCP",
@@ -28354,6 +28466,13 @@
     "Description": "Search YouTube video transcripts and frames (slides, charts, on-screen text) and get matching moments with timestamped links and verified citations.",
     "Language": "Unknown",
     "Link": "https://github.com/haljishi/vidwords-mcp",
+    "Category": "Multimedia Process"
+  },
+  {
+    "API": "HumanHarness/MOGA",
+    "Description": "Motion graphics videos made by agents: find footage, write compositions, lint them against taste rules learned from your feedback, and render MP4s; rendered frames come back as images.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/HumanHarness/MOGA",
     "Category": "Multimedia Process"
   },
   {
@@ -32379,6 +32498,13 @@
     "Description": "Manages Backlog projects, issues, versions, milestones, repositories, and notifications.",
     "Language": "Unknown",
     "Link": "https://github.com/nulab/backlog-mcp-server",
+    "Category": "Project Management"
+  },
+  {
+    "API": "Cue-Queue",
+    "Description": "Turn business processes into AI workflows: one workspace where your team and its AI assistants do the work together. Hosted at `https://mcp.cue-queue.com` (OAuth).",
+    "Language": "Unknown",
+    "Link": "https://cue-queue.com",
     "Category": "Project Management"
   },
   {
@@ -37184,6 +37310,13 @@
     "Category": "Security"
   },
   {
+    "API": "Soloknuckle",
+    "Description": "Open-source CLI and MCP server for production hygiene checks (secrets, forbidden patterns, lint/typecheck/tests, accessibility) before code ships.",
+    "Language": "Unknown",
+    "Link": "https://github.com/z99wE/soloknuckle",
+    "Category": "Security"
+  },
+  {
     "API": "sp3ak/safenode-mcp-gateway",
     "Description": "Fail-closed policy proxy for MCP tool calls that denies, warns on or holds each call for human approval before forwarding, with client-side redaction.",
     "Language": "TypeScript",
@@ -39491,6 +39624,13 @@
     "Description": "Provides travel planning functionalities like location search, route calculation, and time zone retrieval via Google Maps APIs",
     "Language": "Unknown",
     "Link": "https://github.com/GongRzhe/TRAVEL-PLANNER-MCP-Server",
+    "Category": "Travel and Transportation"
+  },
+  {
+    "API": "TruckerFetch MCP",
+    "Description": "Researches U.S. motor carrier profiles, operating authority, and insurance filings using source-dated FMCSA records. Requires TruckerFetch Pro.",
+    "Language": "Unknown",
+    "Link": "https://github.com/truckerfetch/truckerfetch-mcp",
     "Category": "Travel and Transportation"
   },
   {
