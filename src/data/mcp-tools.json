@@ -1680,6 +1680,13 @@
     "Category": "Aggregators"
   },
   {
+    "API": "armanalabsai/arlcoin.io",
+    "Description": "ARL Protocol: escrow for AI agent jobs on Base, where staked validators re-run the work and sign the verdict. Read agent scores, job audit trails and validators, and prepare unsigned job transactions; also hosted at arlcoin.io/mcp.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/armanalabsai/arlcoin.io/tree/main/packages/mcp",
+    "Category": "Agreements & Coordination"
+  },
+  {
     "API": "BrightbeamAI/chap",
     "Description": "CHAP Coordinator for auditable human-agent collaboration: approvals, overrides, handoffs, escalations and hash-linked evidence.",
     "Language": "TypeScript",
@@ -2541,6 +2548,13 @@
     "Category": "Art & Culture"
   },
   {
+    "API": "HIIIOCG/Yugodo-Live",
+    "Description": "Drive a real-time 3D VRM avatar window for VTuber streaming: switch characters, move the camera and key light, take a screenshot to check the result, and undo any change. Spout output for OBS.",
+    "Language": "Rust",
+    "Link": "https://github.com/HIIIOCG/Yugodo-Live",
+    "Category": "Art & Culture"
+  },
+  {
     "API": "hjbaard/SolidWorks-MCP",
     "Description": "Drive a running SolidWorks from an agent over COM: 86 tools for parametric parts and assemblies (extrude, revolve, sweep, loft, holes on any face, ribs, fillets, shells, patterns, mates, joints checked over their range, interference checks, STEP/STL export). Every modelling call returns measured volume and bounding box, so the agent can verify its own work.",
     "Language": "Python",
@@ -3280,6 +3294,13 @@
     "Description": "Discover EGA, ENA, ENCODE, GEO and NCBI datasets; retrieve bounded reads, variants, sequence and signal from indexed genomic files; and query versioned reference evidence.",
     "Language": "Python",
     "Link": "https://github.com/rewire-bio/genomics-mcp",
+    "Category": "Biology, Medicine and Bioinformatics"
+  },
+  {
+    "API": "RohanRajesh55/MediSense-AI",
+    "Description": "Clinical medication safety, OpenFDA drug labels & FAERS reaction signals, ClinicalTrials.gov v2 studies, PubMed citations, deterministic negation-aware red-flag screening, and citation verification (zero-LLM, MIT).",
+    "Language": "Python",
+    "Link": "https://github.com/RohanRajesh55/MediSense-AI",
     "Category": "Biology, Medicine and Bioinformatics"
   },
   {
@@ -9443,6 +9464,13 @@
     "Category": "Cryptography"
   },
   {
+    "API": "cipherandrowhq/vernot-protocol",
+    "Description": "Post-quantum signing and encryption for agent messages: sign with ML-DSA-44 (FIPS 204), encrypt with X-Wing, and refuse tampered, stale or replayed messages. Keys stay local; no network calls.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/cipherandrowhq/vernot-protocol/tree/main/kit/vernot-mcp",
+    "Category": "Cryptography"
+  },
+  {
     "API": "degenlegion-com/waxseal-sdk",
     "Description": "On-chain Ed25519 identity for AI agents: verify seals by fingerprint, validate document signatures and gate irreversible actions behind human-signed approvals.",
     "Language": "TypeScript",
@@ -9720,6 +9748,13 @@
     "Description": "Manage Apache Airflow via its REST API: list DAGs, inspect runs and task instances, trigger runs, and check failed DAGs and scheduler health.",
     "Language": "Python",
     "Link": "https://github.com/antonio-mello-ai/mcp-airflow",
+    "Category": "Data Platforms"
+  },
+  {
+    "API": "arvindrk/us-gov-public-data",
+    "Description": "350+ tools over 40+ U.S. government data APIs: Treasury, FRED, BLS, BEA, Census, Congress, SEC, FDA, CDC, EPA, USAspending and more. Free hosted server at `https://mcp.us-public-data.org/mcp` (no keys), or self-host with your own keys.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/arvindrk/us-gov-public-data",
     "Category": "Data Platforms"
   },
   {
