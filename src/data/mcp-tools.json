@@ -1365,6 +1365,13 @@
     "Category": "Aggregators"
   },
   {
+    "API": "pandaGaume/mcp-broker",
+    "Description": "One MCP endpoint for many MCP servers: providers publish into named slots, with identity, authorization, and audit in one place.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/pandaGaume/mcp-broker",
+    "Category": "Aggregators"
+  },
+  {
     "API": "particlefuture/MCPDiscovery",
     "Description": "Automatically discover and configure MCP servers on your local machine.",
     "Language": "Python",
@@ -27251,6 +27258,13 @@
     "Category": "Marketing"
   },
   {
+    "API": "simplebytes-com/hypertxt-python",
+    "Description": "Search Console research, article generation, review and publishing for AI agents.",
+    "Language": "Python",
+    "Link": "https://github.com/simplebytes-com/hypertxt-python",
+    "Category": "Marketing"
+  },
+  {
     "API": "smythmyke/markitup-mcp-server",
     "Description": "MarkItUp image annotation and marketing visuals: generate visuals from screenshots with templates, regenerate, outpaint and remove backgrounds.",
     "Language": "TypeScript",
@@ -35137,6 +35151,13 @@
     "Description": "Live Google search via the Serper.live SERP API: organic results with positions for a country, language and device, a domain's rank for a keyword, and the open markets. Every search is fresh, usually 2–3 seconds per page.",
     "Language": "TypeScript",
     "Link": "https://github.com/serper-live/serper-live-mcp",
+    "Category": "Search & Data Extraction"
+  },
+  {
+    "API": "shadow1x88/doc2schema",
+    "Description": "Extract schema-valid JSON from messy documents with per-field confidence and source citations; absent fields return null instead of being invented.",
+    "Language": "Python",
+    "Link": "https://github.com/shadow1x88/doc2schema",
     "Category": "Search & Data Extraction"
   },
   {
