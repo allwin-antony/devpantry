@@ -6048,6 +6048,13 @@
     "Category": "Coding Agents"
   },
   {
+    "API": "demondevx/praxloop",
+    "Description": "Free hosted remote MCP server (no API key required) that guides coding agents through planning, builds, live runtime verification, visual reviews, bug fixes, and multi-CLI quota failover.",
+    "Language": "Unknown",
+    "Link": "https://github.com/demondevx/praxloop",
+    "Category": "Coding Agents"
+  },
+  {
     "API": "dimitrihilverda/claude-session-relay",
     "Description": "Self-hosted relay where coding-agent sessions on different machines share a team board, message each other and check for git conflicts, with isolated teams, private sessions and an OAuth MCP endpoint for Claude in the cloud.",
     "Language": "Unknown",

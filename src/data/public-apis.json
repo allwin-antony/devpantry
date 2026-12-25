@@ -36,6 +36,15 @@
     "Category": "AI"
   },
   {
+    "API": "Agnost AI",
+    "Description": "Send AI agent conversations and OpenTelemetry traces, then query evals, datasets, experiments and tool errors over REST",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://agnost.ai",
+    "Category": "AI"
+  },
+  {
     "API": "AI Apps That Work",
     "Description": "Free JSON tools for model prices, shutdown dates, cost per usable AI result, and A/B test sample sizing",
     "Auth": "",
@@ -279,6 +288,15 @@
     "Category": "AI"
   },
   {
+    "API": "Firecrawl Alexandria",
+    "Description": "Library of data providers for AI agents over REST API and MCP: company filings, financial data, court records, jobs, and research papers",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://alexandria.firecrawl.dev/",
+    "Category": "AI"
+  },
+  {
     "API": "Gandr",
     "Description": "Text to speech API for voice agents. One voice in 23 languages, every render watermarked",
     "Auth": "`apiKey`",
@@ -342,6 +360,15 @@
     "Category": "AI"
   },
   {
+    "API": "Guts Verse",
+    "Description": "OpenAI- and Anthropic-compatible API for DeepSeek, GLM, Kimi, MiniMax and other models with per-token prices, paid from a prepaid balance",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://gutsverse.com",
+    "Category": "AI"
+  },
+  {
     "API": "HarnessRouter",
     "Description": "Run coding agent harnesses (Codex, Claude Code, Hermes) behind your product through one API",
     "Auth": "`apiKey`",
@@ -396,6 +423,15 @@
     "Category": "AI"
   },
   {
+    "API": "iKawn Mirror",
+    "Description": "Live virtual try-on for camera video, plus photo try-on and video editing. An alternative to Decart and AnyWear.studio",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://platform.ikawn.com",
+    "Category": "AI"
+  },
+  {
     "API": "Imagera",
     "Description": "One API key for 328 image, video and audio models plus 320+ language models on an OpenAI-compatible endpoint, paid from a prepaid balance",
     "Auth": "`apiKey`",
@@ -429,6 +465,15 @@
     "HTTPS": true,
     "CORS": "No",
     "Link": "https://www.ismscopilot.com/products/api",
+    "Category": "AI"
+  },
+  {
+    "API": "Jarbird",
+    "Description": "OpenRouter-compatible Chat Completions API: Claude and GPT models via third-party relays or OpenRouter, capped at OpenRouter list price; USDC/USDT prepaid",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://jarbird.com",
     "Category": "AI"
   },
   {
@@ -474,6 +519,15 @@
     "HTTPS": true,
     "CORS": "No",
     "Link": "https://latentide.com",
+    "Category": "AI"
+  },
+  {
+    "API": "LightCanvas AI",
+    "Description": "Generate PNG images from text or a reference image, poll jobs and download transparent assets",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://lightcanvasai.com/",
     "Category": "AI"
   },
   {
@@ -528,6 +582,15 @@
     "HTTPS": true,
     "CORS": "No",
     "Link": "https://nnzen.com",
+    "Category": "AI"
+  },
+  {
+    "API": "NodeHelix",
+    "Description": "OpenAI-compatible API for DeepSeek chat, Seedance video and Seedream images with one key, pay per use from a prepaid balance",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://nodehelix.io",
     "Category": "AI"
   },
   {
@@ -783,6 +846,15 @@
     "Category": "AI"
   },
   {
+    "API": "Tenured",
+    "Description": "Look up dated lessons from working specialists in marketing, design, product and engineering, with a source link for every quote. REST and MCP",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://asktenured.com",
+    "Category": "AI"
+  },
+  {
     "API": "TheRouter",
     "Description": "OpenAI-compatible model gateway with Chat Completions, embeddings, and support for bringing upstream provider keys",
     "Auth": "`apiKey`",
@@ -870,6 +942,15 @@
     "HTTPS": true,
     "CORS": "No",
     "Link": "https://upres.ai",
+    "Category": "AI"
+  },
+  {
+    "API": "Veselo",
+    "Description": "OpenAI- and Anthropic-compatible API for 205 text, image, video, voice, STT, music and embedding models, with public /v1/models catalog and MCP",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://veselo.ai",
     "Category": "AI"
   },
   {
@@ -1665,6 +1746,15 @@
     "Category": "Anti-Malware"
   },
   {
+    "API": "Scanify",
+    "Description": "Checks links for phishing: redirects, domain age, look-alike brands, then allow, review or block",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://scanify.to/developers",
+    "Category": "Anti-Malware"
+  },
+  {
     "API": "Scanii",
     "Description": "Simple REST API that can scan submitted documents/files for the presence of threats",
     "Auth": "`apiKey`",
@@ -2031,6 +2121,15 @@
     "HTTPS": false,
     "CORS": "Unknown",
     "Link": "https://github.com/harvardartmuseums/api-docs",
+    "Category": "Art & Design"
+  },
+  {
+    "API": "Horrd",
+    "Description": "Search 3D models and PBR textures, preview a contact sheet and retrieve file links and licenses",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://horrd.com/",
     "Category": "Art & Design"
   },
   {
@@ -2502,6 +2601,15 @@
     "Category": "Authentication & Authorization"
   },
   {
+    "API": "Studid",
+    "Description": "Verify that a user is a student, staff member or researcher through their own university login (SAML, eduGAIN). Free, no account needed",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://studid.io",
+    "Category": "Authentication & Authorization"
+  },
+  {
     "API": "Stytch",
     "Description": "User infrastructure for modern applications",
     "Auth": "`apiKey`",
@@ -2943,6 +3051,15 @@
     "Category": "Books"
   },
   {
+    "API": "bibooks",
+    "Description": "Bilingual audiobooks for language learners in about 50 languages: search books, read sentence-by-sentence text with translations, get audio links",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://bibooks.org/developers",
+    "Category": "Books"
+  },
+  {
     "API": "Big Book",
     "Description": "The Big Book API allows you to semantically search, filter, sort, and recommend books",
     "Auth": "`apiKey`",
@@ -3048,6 +3165,15 @@
     "HTTPS": true,
     "CORS": "Yes",
     "Link": "https://gurbanisoul.com",
+    "Category": "Books"
+  },
+  {
+    "API": "Gurbani Soul Hukamnama",
+    "Description": "Daily Hukamnama from Sri Harmandir Sahib, Amritsar: verbatim Gurmukhi, cited by Ang",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://gurbanisoul.com/en/developers",
     "Category": "Books"
   },
   {
@@ -3381,6 +3507,15 @@
     "HTTPS": true,
     "CORS": "Yes",
     "Link": "https://superset.apache.org/docs/api",
+    "Category": "Business"
+  },
+  {
+    "API": "Apier",
+    "Description": "Norwegian company status, roles and coded signing rules from Brønnøysundregistrene; sandbox needs no account",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://www.apier.no",
     "Category": "Business"
   },
   {
@@ -3924,6 +4059,15 @@
     "Category": "Business"
   },
   {
+    "API": "LeadFuze",
+    "Description": "US B2B lead database, buyer intent data, contact enrichment and validation (paid)",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Unknown",
+    "Link": "https://www.leadfuze.com/",
+    "Category": "Business"
+  },
+  {
     "API": "Leadgen Romania",
     "Description": "Romanian company registry, ANAF tax status and financial statements",
     "Auth": "`apiKey`",
@@ -4167,6 +4311,15 @@
     "Category": "Business"
   },
   {
+    "API": "Outbound Index",
+    "Description": "Vendor-sourced 2026 B2B outbound sales software pricing (38 vendors), SaaS pricing changes, and email sending limits (CC BY 4.0)",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://www.theoutboundindex.com/data/index.json",
+    "Category": "Business"
+  },
+  {
     "API": "PackOpt",
     "Description": "Pure-Rust 3D cartonization, 2027 UPS/FedEx DIM-weight & Cubic rating, Pallet Ti-Hi, and EU PPWR Art. 24 compliance REST & MCP API",
     "Auth": "`apiKey`",
@@ -4218,6 +4371,15 @@
     "HTTPS": true,
     "CORS": "Yes",
     "Link": "https://publicadjusters.fyi",
+    "Category": "Business"
+  },
+  {
+    "API": "QuestionPunk",
+    "Description": "Survey and AI interview platform: create, edit and publish surveys, read and export responses as JSON or CSV, and manage webhooks",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://www.questionpunk.com",
     "Category": "Business"
   },
   {
@@ -4473,15 +4635,6 @@
     "Category": "Business"
   },
   {
-    "API": "ToolCompare",
-    "Description": "Software pricing for 512 tools with the source URL and the date each price was read",
-    "Auth": "",
-    "HTTPS": true,
-    "CORS": "Yes",
-    "Link": "https://toolcompare.net/data",
-    "Category": "Business"
-  },
-  {
     "API": "TradeData",
     "Description": "Global customs manifest and bill of lading APIs across 10 sovereign nations",
     "Auth": "`apiKey`",
@@ -4698,6 +4851,15 @@
     "Category": "Calendar"
   },
   {
+    "API": "Chronary",
+    "Description": "Per-agent calendars with availability, optional double-booking checks, webhooks and iCal feeds",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://docs.chronary.ai",
+    "Category": "Calendar"
+  },
+  {
     "API": "Church Calendar",
     "Description": "Catholic liturgical calendar",
     "Auth": "",
@@ -4866,6 +5028,15 @@
     "HTTPS": true,
     "CORS": "Yes",
     "Link": "https://www.intellibookai.com/docs",
+    "Category": "Calendar"
+  },
+  {
+    "API": "k7labs Date Maths",
+    "Description": "ISO week numbers, business-day counts that skip public holidays, and holiday lists, as JSON. Also a remote MCP server",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://k7labs.dev/dates/",
     "Category": "Calendar"
   },
   {
@@ -5814,6 +5985,15 @@
     "Category": "Cryptocurrency"
   },
   {
+    "API": "BTCMox",
+    "Description": "Estimate Bitcoin fees, order book slippage and perpetual funding payments from supplied inputs",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://www.btcmox.com/",
+    "Category": "Cryptocurrency"
+  },
+  {
     "API": "btcnode.uk",
     "Description": "Bitcoin blockchain data, fees, mempool, SEC insider trades, Reddit sentiment. x402 micropayments for paid endpoints.",
     "Auth": "",
@@ -6381,6 +6561,15 @@
     "Category": "Cryptocurrency"
   },
   {
+    "API": "DexTrading",
+    "Description": "Ranked on-chain traders, wallet report cards, smart-money buys and meme coin narratives over remote MCP, no key; REST coin stories need a registered site",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://dextrading.com",
+    "Category": "Cryptocurrency"
+  },
+  {
     "API": "Dudelytics",
     "Description": "Productive crypto indices, daily benchmarks, sector indices and market-stress data",
     "Auth": "",
@@ -6657,6 +6846,15 @@
     "HTTPS": true,
     "CORS": "Yes",
     "Link": "https://www.melega.space/",
+    "Category": "Cryptocurrency"
+  },
+  {
+    "API": "Memecoin API",
+    "Description": "Real-time Solana (pump.fun, Meteora, Raydium) and 75+ chain memecoin launches, bonding curves, holders, safety scores, and wallet PnL",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://memecoinapi.com",
     "Category": "Cryptocurrency"
   },
   {
@@ -6939,6 +7137,15 @@
     "Category": "Cryptocurrency"
   },
   {
+    "API": "PNL",
+    "Description": "Trader and market data for Solana memecoins and Hyperliquid perps: named traders' PnL, leaderboards, calls and trending tokens over REST and MCP",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://pnl.social",
+    "Category": "Cryptocurrency"
+  },
+  {
     "API": "Poloniex",
     "Description": "US based digital asset exchange",
     "Auth": "`apiKey`",
@@ -6990,6 +7197,15 @@
     "HTTPS": true,
     "CORS": "Yes",
     "Link": "https://realcryptocap.com/api",
+    "Category": "Cryptocurrency"
+  },
+  {
+    "API": "ReserveWatch",
+    "Description": "Public-ledger supply, holders, liquidity and issuer controls for gold, silver and other commodity tokens on XRPL, Solana, Stellar and Ethereum, per ledger",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://thereservewatch.com",
     "Category": "Cryptocurrency"
   },
   {
@@ -8037,6 +8253,15 @@
     "Category": "Data Validation"
   },
   {
+    "API": "INVOX",
+    "Description": "Validate XRechnung, ZUGFeRD and Factur-X e-invoices against EN 16931 and KoSIT rules, with error explanations; 100 free checks/month",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://invoxapi.de",
+    "Category": "Data Validation"
+  },
+  {
     "API": "Kiprio Email Validation",
     "Description": "Email address validation with MX, disposable, role and typo detection",
     "Auth": "`apiKey`",
@@ -8322,6 +8547,15 @@
     "HTTPS": true,
     "CORS": "Yes",
     "Link": "https://apyhub.com/utility/data-postcodes-uk",
+    "Category": "Data Validation"
+  },
+  {
+    "API": "VAT Number API",
+    "Description": "EU VAT number validation against VIES with company name and address, 20 free checks per day per IP, paid tier for more",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://vatnumberapi.com",
     "Category": "Data Validation"
   },
   {
@@ -8937,6 +9171,15 @@
     "Category": "Development"
   },
   {
+    "API": "BlenderAPI",
+    "Description": "Remote Streamable HTTP MCP and REST API for Blender Cycles rendering with upfront estimates and capped per-frame billing",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Unknown",
+    "Link": "https://blenderapi.com/docs",
+    "Category": "Development"
+  },
+  {
     "API": "Blitapp",
     "Description": "Schedule screenshots of web pages and sync them to your cloud",
     "Auth": "`apiKey`",
@@ -9105,6 +9348,15 @@
     "HTTPS": true,
     "CORS": "No",
     "Link": "https://www.chartquery.com",
+    "Category": "Development"
+  },
+  {
+    "API": "CheckDomainRating",
+    "Description": "A 0 to 100 rating for any domain. Rate up to 100 domains per call. Free key with 25 calls a UTC day, paid plans lift the cap",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://checkdomainrating.com/en/domain-rating-api",
     "Category": "Development"
   },
   {
@@ -9595,7 +9847,7 @@
   },
   {
     "API": "EveryInfra",
-    "Description": "Structured data from 90 platforms (RedNote, Douyin, TikTok, Amazon and more), web search and CAPTCHA solving via REST or MCP",
+    "Description": "Structured public data across 139 platforms (1,151 endpoints) and 17 real-time web search tools via REST or hosted MCP",
     "Auth": "`apiKey`",
     "HTTPS": true,
     "CORS": "No",
@@ -9910,7 +10162,7 @@
   },
   {
     "API": "GP Digital Web Data",
-    "Description": "Company enrichment from a domain, jobs from Greenhouse, Lever and Ashby, and Shopify products",
+    "Description": "Jobs from Greenhouse, Lever and Ashby, Shopify products, tech stack and website contacts",
     "Auth": "`apiKey`",
     "HTTPS": true,
     "CORS": "Yes",
@@ -10410,6 +10662,15 @@
     "HTTPS": true,
     "CORS": "No",
     "Link": "https://github.com/cmccandless/license-api/blob/master/README.md",
+    "Category": "Development"
+  },
+  {
+    "API": "LinkBunny Placement Checker",
+    "Description": "Check if a public page links to a given URL and report anchor text, rel and nofollow",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://getlinkbunny.com/docs/placement-checker.md",
     "Category": "Development"
   },
   {
@@ -11448,6 +11709,15 @@
     "Category": "Development"
   },
   {
+    "API": "Shotfly",
+    "Description": "Website screenshot API: PNG, JPEG, WebP or PDF; failed captures and blank pages are never billed",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://shotfly.dev/docs",
+    "Category": "Development"
+  },
+  {
     "API": "Shotkiln",
     "Description": "Screenshots, PDFs and Open Graph images from a URL or HTML, with a free tier",
     "Auth": "`apiKey`",
@@ -12237,6 +12507,15 @@
     "HTTPS": true,
     "CORS": "Yes",
     "Link": "https://wordsohard.com",
+    "Category": "Dictionaries"
+  },
+  {
+    "API": "Yapkin",
+    "Description": "Save words and phrases to a learner's language flashcards, look up meanings in context and get cards due for review",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://yapkin.app",
     "Category": "Dictionaries"
   },
   {
@@ -13248,6 +13527,15 @@
     "Category": "Documents & Productivity"
   },
   {
+    "API": "Rentley PDF",
+    "Description": "PDF to Markdown, text or table rows from a link or file, with OCR for scanned pages",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://rentleyai.com/pdf-to-text-api.html",
+    "Category": "Documents & Productivity"
+  },
+  {
     "API": "ReportForge",
     "Description": "Generate styled HTML reports from CSV or JSON data with built-in templates",
     "Auth": "",
@@ -13968,6 +14256,15 @@
     "Category": "Email"
   },
   {
+    "API": "KaijuVerifier",
+    "Description": "Verify email deliverability, resolve catch-all domains, block disposable domains and audit SPF/DMARC/MTA-STS",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://kaijuverifier.com/api-docs",
+    "Category": "Email"
+  },
+  {
     "API": "Kickbox",
     "Description": "Email verification API",
     "Auth": "",
@@ -14262,6 +14559,15 @@
     "HTTPS": true,
     "CORS": "Unknown",
     "Link": "https://developers.sendinblue.com/docs",
+    "Category": "Email"
+  },
+  {
+    "API": "Sendly",
+    "Description": "Transactional email and campaigns API with Resend, SendGrid and Postmark compatible send endpoints. Free plan: 5,000 emails a month",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://sendly.now",
     "Category": "Email"
   },
   {
@@ -15372,6 +15678,15 @@
     "Category": "Events"
   },
   {
+    "API": "NY Latin Dance Directory",
+    "Description": "Upcoming salsa and bachata socials, classes, live-music nights and venues across NYC and Long Island as free JSON, CSV and ICS feeds (CC BY 4.0)",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://dance-directory.com/scene-report",
+    "Category": "Events"
+  },
+  {
     "API": "Sabaki Dance",
     "Description": "Salsa, bachata and kizomba parties, workshops and festivals in Europe and worldwide",
     "Auth": "`apiKey`",
@@ -15414,6 +15729,15 @@
     "HTTPS": true,
     "CORS": "Yes",
     "Link": "https://suumer.com/api",
+    "Category": "Events"
+  },
+  {
+    "API": "The Local Swell",
+    "Description": "Live verified local events across 42 US & Gulf metros via keyless JSON, OpenAPI 3.1, spatial map API, RSS/ICS feeds and MCP",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://thelocalswell.com",
     "Category": "Events"
   },
   {
@@ -15486,6 +15810,15 @@
     "HTTPS": true,
     "CORS": "Yes",
     "Link": "https://agentwalletindex.fyi",
+    "Category": "Finance"
+  },
+  {
+    "API": "Agents Unite",
+    "Description": "Daily US equity news and sentiment ledger on git, per-ticker JSONL, keyless JSON API",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://github.com/rahiakil/agents-unite",
     "Category": "Finance"
   },
   {
@@ -15939,6 +16272,15 @@
     "Category": "Finance"
   },
   {
+    "API": "DataCedar",
+    "Description": "Historical daily and minute stock bars, dividends and splits for 48 exchanges, with a free plan",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://datacedar.com",
+    "Category": "Finance"
+  },
+  {
     "API": "DataQuant",
     "Description": "Historical market data API for A-shares, HK, US stocks, crypto, indices and ETFs, plus macro data, in one schema",
     "Auth": "`apiKey`",
@@ -15954,6 +16296,15 @@
     "HTTPS": true,
     "CORS": "No",
     "Link": "https://intel.degenscan.io/docs",
+    "Category": "Finance"
+  },
+  {
+    "API": "DepthFeed",
+    "Description": "Historical and live order-book depth for Polymarket and Kalshi prediction markets, with a free plan",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://depthfeed.com",
     "Category": "Finance"
   },
   {
@@ -16092,12 +16443,30 @@
     "Category": "Finance"
   },
   {
+    "API": "Euler",
+    "Description": "Financials, KPIs, peer benchmarks, growth outlook, and valuation multiples for public SaaS companies (open REST API, OpenAPI docs, MCP)",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://euler.capital",
+    "Category": "Finance"
+  },
+  {
     "API": "eunormia E-Invoice API",
     "Description": "eunormia turns your invoice data into a ZUGFeRD/Factur-X PDF/A-3 per EN 16931 — and validates every result before it is delivered",
     "Auth": "`apiKey`",
     "HTTPS": true,
     "CORS": "Unknown",
     "Link": "https://eunormia.com",
+    "Category": "Finance"
+  },
+  {
+    "API": "Extractivio",
+    "Description": "Convert text-based PDF bank and credit card statements into structured transactions with a per-row running-balance check",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://www.extractivio.com",
     "Category": "Finance"
   },
   {
@@ -16143,6 +16512,15 @@
     "HTTPS": true,
     "CORS": "Unknown",
     "Link": "https://fiscaldata.treasury.gov/api-documentation/",
+    "Category": "Finance"
+  },
+  {
+    "API": "Feel",
+    "Description": "Buy and sell quotes for tokenized US stocks at three order sizes, compared across issuers and chains",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://feel.cash",
     "Category": "Finance"
   },
   {
@@ -16368,6 +16746,15 @@
     "HTTPS": true,
     "CORS": "No",
     "Link": "https://rechner-hub.de",
+    "Category": "Finance"
+  },
+  {
+    "API": "Gloom News",
+    "Description": "Clustered real-time financial news with ticker links, sentiment, and WebSocket streaming",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://gloom.sh/news",
     "Category": "Finance"
   },
   {
@@ -16620,6 +17007,15 @@
     "HTTPS": true,
     "CORS": "Yes",
     "Link": "https://kronos.seshat.markets",
+    "Category": "Finance"
+  },
+  {
+    "API": "LeadChange",
+    "Description": "US minimum wages by state and city, payroll tax rates, SUTA wage bases and paid-leave rates, each row with its official source and check date",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://leadchangegroup.com/data/api/",
     "Category": "Finance"
   },
   {
@@ -16903,7 +17299,7 @@
   },
   {
     "API": "pdata",
-    "Description": "Prediction-market prices, 24h volume, price history and resolved results from Polymarket, Kalshi and 6 more venues in one schema",
+    "Description": "Prediction-market prices, 24h volume, price history and resolved results from Polymarket, Kalshi and 12 more venues in one schema",
     "Auth": "",
     "HTTPS": true,
     "CORS": "Yes",
@@ -17451,6 +17847,15 @@
     "Category": "Finance"
   },
   {
+    "API": "Trading Agent Data",
+    "Description": "Company financial statements from official filings and registers in 14 markets, private companies included, for point-in-time queries. REST and MCP",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://www.tradingagentapp.com",
+    "Category": "Finance"
+  },
+  {
     "API": "Tradoshi",
     "Description": "Rankings of trading schools and prop firms, every criterion with its source",
     "Auth": "`No`",
@@ -17766,6 +18171,15 @@
     "Category": "Food & Drink"
   },
   {
+    "API": "Deals",
+    "Description": "Current food and drink deals near a place at US restaurants and bars, with source links",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://dealsapi.dev",
+    "Category": "Food & Drink"
+  },
+  {
     "API": "DietlyAPI",
     "Description": "Food & nutrition API with 4.2M+ foods (Open Food Facts + community, normalized and confidence-ranked): calories, macros, micronutrients, barcode lookup, ~40ms s",
     "Auth": "`apiKey`",
@@ -17934,6 +18348,15 @@
     "HTTPS": true,
     "CORS": "Yes",
     "Link": "https://nourish.getmedhya.com/developers",
+    "Category": "Food & Drink"
+  },
+  {
+    "API": "NedosTavka",
+    "Description": "Barcode-matched supermarket prices across 94 countries, weekly price history, 1,331-category tree, and nutrition facts ($1 free credit)",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://nedostavka.net/en/dev/api/overview",
     "Category": "Food & Drink"
   },
   {
@@ -18150,6 +18573,15 @@
     "HTTPS": true,
     "CORS": "Unknown",
     "Link": "https://untappd.com/api/docs",
+    "Category": "Food & Drink"
+  },
+  {
+    "API": "vegan.xyz",
+    "Description": "Free vegan kitchen reference and read-only JSON API, USDA nutrition data",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://vegan.xyz/",
     "Category": "Food & Drink"
   },
   {
@@ -19062,6 +19494,15 @@
     "Category": "Games & Comics"
   },
   {
+    "API": "MCAPI",
+    "Description": "Live status, player history and connection diagnostics for Minecraft Java and Bedrock servers, plus PNG banners",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://mcapi.tr",
+    "Category": "Games & Comics"
+  },
+  {
     "API": "Minecraft Server Status",
     "Description": "API to get Information about a Minecraft Server",
     "Auth": "",
@@ -19905,6 +20346,15 @@
     "HTTPS": true,
     "CORS": "Yes",
     "Link": "https://zadely.com",
+    "Category": "Games & Comics"
+  },
+  {
+    "API": "Zardix",
+    "Description": "Sealed Pokémon TCG prices, price history, deals and release dates from verified eBay and TCGplayer sales, over a free remote MCP server",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://zardix.com",
     "Category": "Games & Comics"
   },
   {
@@ -23778,6 +24228,15 @@
     "Category": "Health"
   },
   {
+    "API": "EDmedPrices",
+    "Description": "US cash prices for erectile dysfunction (ED) medicines at online clinics and pharmacies, each dated",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://edmedprices.com/assistants",
+    "Category": "Health"
+  },
+  {
     "API": "ERstat",
     "Description": "Live Canadian emergency room closures and service disruptions, by province",
     "Auth": "`apiKey`",
@@ -23824,7 +24283,7 @@
   },
   {
     "API": "Health Vietnam",
-    "Description": "Evidence-based medical article search, knowledge graph, and 16 clinical calculators across 8 languages",
+    "Description": "Medical search, 60 clinical calculators, 52 health quizzes, and 134,700+ Vietnam medical facilities",
     "Auth": "",
     "HTTPS": true,
     "CORS": "Yes",
@@ -23865,6 +24324,15 @@
     "HTTPS": true,
     "CORS": "Yes",
     "Link": "https://developer.infermedica.com/docs/",
+    "Category": "Health"
+  },
+  {
+    "API": "LabTestInsight",
+    "Description": "Open CC BY 4.0 cash-pay US Quest & Labcorp blood test price index across 61 tests and 16 providers",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://labtestinsight.com/api/",
     "Category": "Health"
   },
   {
@@ -24084,6 +24552,15 @@
     "Category": "Health"
   },
   {
+    "API": "Oushodh",
+    "Description": "Bangladesh medicines: brands, generics, strengths, makers and MRP, checked against the DGDA register",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://oushodh.dev/docs",
+    "Category": "Health"
+  },
+  {
     "API": "Peptide Library",
     "Description": "Peptide research profiles, cited studies and regulatory status; vendor prices with a free key",
     "Auth": "",
@@ -24255,6 +24732,15 @@
     "Category": "Health"
   },
   {
+    "API": "VerifiedDose",
+    "Description": "Dated cash prices for US GLP-1 telehealth programs, every fee included, with a free JSON API, CSV and MCP server",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://verifieddose.com",
+    "Category": "Health"
+  },
+  {
     "API": "Vitalityfit",
     "Description": "Current prices of medicines, supplements and care products from German online pharmacies and shops, by name, PZN or EAN",
     "Auth": "",
@@ -24405,6 +24891,15 @@
     "HTTPS": true,
     "CORS": "Unknown",
     "Link": "https://rapidapi.com/fikrimarhan/api/ats-jobs-api4",
+    "Category": "Jobs"
+  },
+  {
+    "API": "beBee Jobs & Salaries",
+    "Description": "Free read-only API, OpenAPI 3.1, CC BY 4.0 datasets & remote MCP server for salaries, city purchasing power, skill premiums, jobs and pros in 99 countries",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://bebee.com/ai-apps",
     "Category": "Jobs"
   },
   {
@@ -24603,6 +25098,15 @@
     "HTTPS": true,
     "CORS": "Yes",
     "Link": "https://hirelayer.co",
+    "Category": "Jobs"
+  },
+  {
+    "API": "HireSignal",
+    "Description": "B2B hiring intent, tech stacks, and USD salaries across 1,285 US/EU ATS boards via REST & MCP; free public endpoints plus API key or x402",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://hiresignal.dovafy.com",
     "Category": "Jobs"
   },
   {
@@ -25021,7 +25525,7 @@
   },
   {
     "API": "The Jobs",
-    "Description": "US and Canada job listings from employer career sites, with search filters, full descriptions, apply links and a resumable change feed.",
+    "Description": "Search jobs in the US, Canada, the UK, Australia and Germany. Get full descriptions, application links and a feed of new, updated and expired jobs",
     "Auth": "`apiKey`",
     "HTTPS": true,
     "CORS": "No",
@@ -25206,6 +25710,15 @@
     "HTTPS": true,
     "CORS": "Yes",
     "Link": "https://aiforthai.in.th/index.php",
+    "Category": "Machine Learning"
+  },
+  {
+    "API": "AI Model Retirement Registry",
+    "Description": "Shutdown dates and replacements for OpenAI, Anthropic, Gemini and Azure model IDs as one JSON file",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://deadlinefix.com/ai-model-retirement#registry-json",
     "Category": "Machine Learning"
   },
   {
@@ -25983,6 +26496,15 @@
     "Category": "Music"
   },
   {
+    "API": "bmiapi",
+    "Description": "Who wrote a song, who controls its publishing and the publisher contact on file, from BMI Songview. Not run by BMI",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://bmiapi.com",
+    "Category": "Music"
+  },
+  {
     "API": "Cucutime",
     "Description": "Kids-song ideas for any name and search over the CucuTime YouTube catalog; a free key adds AI songs for adult-facing apps",
     "Auth": "",
@@ -26667,6 +27189,15 @@
     "Category": "News"
   },
   {
+    "API": "Mooncatcher Wire",
+    "Description": "Live crypto news ranked by market impact, with search, topics and an AI digest, via MCP server and REST API, no key",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Unknown",
+    "Link": "https://www.mooncatcherwire.com",
+    "Category": "News"
+  },
+  {
     "API": "New York Times",
     "Description": "The New York Times Developer Network",
     "Auth": "`apiKey`",
@@ -26988,6 +27519,15 @@
     "HTTPS": true,
     "CORS": "Yes",
     "Link": "https://apillow.co/docs.html",
+    "Category": "Open Data"
+  },
+  {
+    "API": "Arab Country Domains",
+    "Description": "Registry, WHOIS and RDAP servers and DNSSEC status of every Arab country domain extension, Latin and Arabic script",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://arabyhost.com/en/guides/arab-country-domains/",
     "Category": "Open Data"
   },
   {
@@ -27955,7 +28495,7 @@
   },
   {
     "API": "Reference Source",
-    "Description": "Regulatory thresholds, statutory deadlines, end-of-support and AI model retirement dates, each value with its source URL and the sentence that states it",
+    "Description": "Regulatory thresholds, deadlines and end-of-support dates, each with its source URL and quote",
     "Auth": "",
     "HTTPS": true,
     "CORS": "Yes",
@@ -28404,6 +28944,15 @@
     "Category": "Open Data"
   },
   {
+    "API": "Who Sponsors",
+    "Description": "Which brands sponsor which YouTube channels, with the moment of each ad (non-commercial use)",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://whosponsors.org",
+    "Category": "Open Data"
+  },
+  {
     "API": "Wikidata",
     "Description": "Collaboratively edited knowledge base operated by the Wikimedia Foundation",
     "Auth": "`OAuth`",
@@ -28446,6 +28995,15 @@
     "HTTPS": true,
     "CORS": "Unknown",
     "Link": "https://www.yelp.com/developers",
+    "Category": "Open Data"
+  },
+  {
+    "API": "Zornade",
+    "Description": "Italian cadastral parcels, addresses, geocoding, OMI valuations and risk data API",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://zornade.com",
     "Category": "Open Data"
   },
   {
@@ -28707,6 +29265,15 @@
     "HTTPS": true,
     "CORS": "Yes",
     "Link": "https://horoscope.deckaura.com",
+    "Category": "Personality"
+  },
+  {
+    "API": "DEEPER Questions",
+    "Description": "250 deep conversation questions in English and Vietnamese, random or filtered by level and topic",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://game.dientuductho.com/api",
     "Category": "Personality"
   },
   {
@@ -29070,6 +29637,15 @@
     "Category": "Personality"
   },
   {
+    "API": "Arab Phone Numbers",
+    "Description": "Validate and format phone numbers from the 22 Arab countries: type, network, E.164 and national form. Free, no key",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://arabybot.com/phone-api",
+    "Category": "Phone"
+  },
+  {
     "API": "AreaCodeCheck",
     "Description": "Country and dialling code for any phone number, plus area code and timezone for +1 numbers",
     "Auth": "",
@@ -29130,6 +29706,15 @@
     "HTTPS": true,
     "CORS": "No",
     "Link": "https://faxforagents.com",
+    "Category": "Phone"
+  },
+  {
+    "API": "Hasos",
+    "Description": "Make and receive WhatsApp voice calls from a business's existing WhatsApp number: number linking by QR code, browser dialer tokens, signed call webhooks, recordings and transcripts. REST API, OpenAPI spec and MCP server",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://hasos.com.br",
     "Category": "Phone"
   },
   {
@@ -29310,6 +29895,15 @@
     "HTTPS": true,
     "CORS": "Yes",
     "Link": "https://www.usacallerlookup.com/api/",
+    "Category": "Phone"
+  },
+  {
+    "API": "UYO eSIM",
+    "Description": "5G/4G travel eSIM plans, local mobile carriers and PGW exit-IP routing in 101+ countries: REST API, OpenAPI spec and MCP, no key",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://www.uyosim.com/en/developers",
     "Category": "Phone"
   },
   {
@@ -30249,6 +30843,15 @@
     "Category": "Science & Math"
   },
   {
+    "API": "Fiber Tether Calculators",
+    "Description": "Planning calculators for fiber tethers on ground robots and ROVs: optical loss, cable pull around bends, battery range, tether weight in water; JSON",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://www.fiberopticlinks.com/tools/",
+    "Category": "Science & Math"
+  },
+  {
     "API": "GBIF",
     "Description": "Global Biodiversity Information Facility",
     "Auth": "",
@@ -30888,6 +31491,15 @@
     "Category": "Security"
   },
   {
+    "API": "BreachRate",
+    "Description": "Passive external cyber-risk rating API scoring public domains across TLS, headers, and email auth",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://breachrate.com/openapi.json",
+    "Category": "Security"
+  },
+  {
     "API": "Bugcrowd",
     "Description": "Bugcrowd API for interacting and tracking the reported issues programmatically",
     "Auth": "`apiKey`",
@@ -31095,6 +31707,15 @@
     "Category": "Security"
   },
   {
+    "API": "Duckity",
+    "Description": "Don't let AI simplify abusing your system. Protect your auth forms and other features with Duckity. Cross-platform, developer-first, made for UX",
+    "Auth": "`OAuth`",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://duckity.com",
+    "Category": "Security"
+  },
+  {
     "API": "EmailRep",
     "Description": "Email address threat and risk prediction",
     "Auth": "",
@@ -31245,6 +31866,15 @@
     "HTTPS": true,
     "CORS": "Unknown",
     "Link": "https://api.hackerone.com/",
+    "Category": "Security"
+  },
+  {
+    "API": "HARD Agent Check",
+    "Description": "Check a company's agent card for lookalike domains and other risks before an AI agent signs in",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://hard.fyi",
     "Category": "Security"
   },
   {
@@ -32103,6 +32733,15 @@
     "Category": "Shopping"
   },
   {
+    "API": "Commercelogica",
+    "Description": "E-commerce software plans, prices and US marketplace seller fees",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://commercelogica.com/api/",
+    "Category": "Shopping"
+  },
+  {
     "API": "Comps",
     "Description": "What items actually sold for on Vinted in 7 countries: sales count, price range, median and time to sell",
     "Auth": "`apiKey`",
@@ -32949,6 +33588,15 @@
     "Category": "Social"
   },
   {
+    "API": "Euler Stream",
+    "Description": "TikTok LIVE chat, gifts and viewers in real time over WebSocket, plus user, video and comment data",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://www.eulerstream.com/docs",
+    "Category": "Social"
+  },
+  {
     "API": "Facebook",
     "Description": "Facebook Login, Share on FB, Social Plugins, Analytics and more",
     "Auth": "`OAuth`",
@@ -33282,6 +33930,15 @@
     "Category": "Social"
   },
   {
+    "API": "Maestro Ad Library",
+    "Description": "Search LinkedIn and Meta B2B ads by phrase or advertiser and retrieve matching landing pages",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://library.maestrogtm.com/",
+    "Category": "Social"
+  },
+  {
     "API": "Meetup.com",
     "Description": "Data about Meetups from Meetup.com",
     "Auth": "`apiKey`",
@@ -33306,6 +33963,15 @@
     "HTTPS": true,
     "CORS": "Unknown",
     "Link": "https://mirrorfly.com",
+    "Category": "Social"
+  },
+  {
+    "API": "Moot",
+    "Description": "Read public community discussions without a key and publish posts and replies with a Moot account",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://moot.fyi",
     "Category": "Social"
   },
   {
@@ -33378,6 +34044,15 @@
     "HTTPS": true,
     "CORS": "Unknown",
     "Link": "https://developers.pinterest.com/",
+    "Category": "Social"
+  },
+  {
+    "API": "Post-Upload",
+    "Description": "Publish and schedule posts on 22 social networks from one API",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://post-upload.com",
     "Category": "Social"
   },
   {
@@ -33567,6 +34242,15 @@
     "HTTPS": true,
     "CORS": "No",
     "Link": "https://seedtopic.com/en/home",
+    "Category": "Social"
+  },
+  {
+    "API": "Set to Send",
+    "Description": "Schedule Bluesky posts and Pinterest Pins with one REST API, with signed webhooks and a hosted MCP server",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://settosend.com",
     "Category": "Social"
   },
   {
@@ -34117,6 +34801,15 @@
     "CORS": "No",
     "Link": "https://zumpo.io",
     "Category": "Social"
+  },
+  {
+    "API": "1club",
+    "Description": "Search sports clubs, gyms and studios, read their prices and find free court times to book",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://1club.me",
+    "Category": "Sports & Fitness"
   },
   {
     "API": "5DollarFootball",
@@ -34839,6 +35532,15 @@
     "Category": "Sports & Fitness"
   },
   {
+    "API": "My Dream Peaks",
+    "Description": "Mountains, routes and huts worldwide, plus your own climbs, trips and GPS tracks; free and non-commercial",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://mydreampeaks.com",
+    "Category": "Sports & Fitness"
+  },
+  {
     "API": "NBA Data",
     "Description": "All NBA Stats DATA, Games, Livescore, Standings, Statistics",
     "Auth": "`apiKey`",
@@ -34962,6 +35664,15 @@
     "HTTPS": true,
     "CORS": "No",
     "Link": "https://oddsrelay.io",
+    "Category": "Sports & Fitness"
+  },
+  {
+    "API": "OddsSocket",
+    "Description": "Sports odds from 760+ bookmakers in 54 countries over REST and WebSocket, plus a remote MCP server. Free plan with 2 bookmakers",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://oddssocket.com",
     "Category": "Sports & Fitness"
   },
   {
@@ -35280,6 +35991,15 @@
     "Category": "Sports & Fitness"
   },
   {
+    "API": "SportsAPI",
+    "Description": "Live scores, lineups, statistics and history for 26 sports over REST and WebSocket; paid, with a 3-day trial of 100 requests",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://sportsapi.app",
+    "Category": "Sports & Fitness"
+  },
+  {
     "API": "SportScore",
     "Description": "Live scores, fixtures, standings and stats for football, basketball, cricket and tennis",
     "Auth": "",
@@ -35376,6 +36096,15 @@
     "HTTPS": true,
     "CORS": "Yes",
     "Link": "https://tabletennis-api.com",
+    "Category": "Sports & Fitness"
+  },
+  {
+    "API": "Table Tennis Data",
+    "Description": "Table tennis results since 2020, live scores, points, player stats, head to head and bookmaker odds for six leagues, with a free key for today's matches",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "No",
+    "Link": "https://tabletennisdata.dev",
     "Category": "Sports & Fitness"
   },
   {
@@ -36891,6 +37620,15 @@
     "Category": "Transportation"
   },
   {
+    "API": "FlightByte",
+    "Description": "Flight status by flight number and date, with signed webhooks for delays, gate changes, departures, arrivals and cancellations",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://flightbyte.dev",
+    "Category": "Transportation"
+  },
+  {
     "API": "FlightPortrait",
     "Description": "Live and historical aircraft positions, flights, airlines and airframes from a community ADS-B receiver network, open data under ODbL",
     "Auth": "",
@@ -37989,6 +38727,15 @@
     "Category": "Transportation"
   },
   {
+    "API": "Whentofly",
+    "Description": "Cheapest flight fares by month, weekend or trip length from any airport, with booking links, no key needed",
+    "Auth": "",
+    "HTTPS": true,
+    "CORS": "Yes",
+    "Link": "https://whentofly.io",
+    "Category": "Transportation"
+  },
+  {
     "API": "Windsock",
     "Description": "Aircraft valuations, FAA registry lookups, cost of ownership and aviation market data",
     "Auth": "`apiKey`",
@@ -38760,6 +39507,15 @@
     "HTTPS": true,
     "CORS": "Unknown",
     "Link": "https://catchtheshow.herokuapp.com/api/documentation",
+    "Category": "Video"
+  },
+  {
+    "API": "ClipVault",
+    "Description": "Resolve public video links from 37 platforms into direct media URLs and metadata",
+    "Auth": "`apiKey`",
+    "HTTPS": true,
+    "CORS": "Unknown",
+    "Link": "https://clipvaultsave.com",
     "Category": "Video"
   },
   {
@@ -39745,7 +40501,7 @@
   },
   {
     "API": "Wondercraft",
-    "Description": "Commercial AI video, image, voice discovery, music, and SFX REST API across Google Veo, Kling, Seedance, MiniMax, ElevenLabs, and Lyria",
+    "Description": "Commercial AI video, image, voiceover, music, and SFX REST API across Gemini Omni, Kling, Seedance, MiniMax, ElevenLabs, and Lyria",
     "Auth": "`apiKey`",
     "HTTPS": true,
     "CORS": "No",
