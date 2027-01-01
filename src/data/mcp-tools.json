@@ -17451,6 +17451,13 @@
     "Category": "File Systems"
   },
   {
+    "API": "cardinelabs/fs-sandbox-mcp",
+    "Description": "Filesystem access limited to allow-listed folders: symlink-safe path checks, tamper-evident audit log, dry-run writes and undo.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/cardinelabs/fs-sandbox-mcp",
+    "Category": "File Systems"
+  },
+  {
     "API": "ckanthony/Chisel",
     "Description": "Token-efficient file access: unified-diff edits, targeted grep/sed reads of large files and kernel-enforced confinement to a configured root.",
     "Language": "Rust",
@@ -37993,6 +38000,13 @@
     "Description": "Read WeChat Official Account articles as multimodal content: body text, images and video keyframes, including Tencent Video, native and Channels embeds.",
     "Language": "Python",
     "Link": "https://github.com/jj-cheng25/weixin-articles-mcp",
+    "Category": "Social Media"
+  },
+  {
+    "API": "johnnycapital/theredditapi-mcp",
+    "Description": "Unofficial Reddit data as JSON: subreddit posts, threads, post and comment search, user profiles and subreddit stats. Docs search and sample rows work without a key.",
+    "Language": "TypeScript",
+    "Link": "https://github.com/johnnycapital/theredditapi-mcp",
     "Category": "Social Media"
   },
   {
